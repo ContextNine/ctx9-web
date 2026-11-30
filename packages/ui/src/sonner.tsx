@@ -1,10 +1,11 @@
-"use client";
+'use client';
 
-import { CircleCheck, Info, OctagonX, TriangleAlert } from "lucide-react";
-import { Toaster as Sonner, type ToasterProps } from "sonner";
+import type { ToasterProps } from 'sonner';
+import { CircleCheck, Info, OctagonX, TriangleAlert } from 'lucide-react';
+import { Toaster as Sonner } from 'sonner';
 
 /** Apps import toast from here so it reaches the shared Toaster instance. */
-export { toast } from "sonner";
+export { toast } from 'sonner';
 
 export function Toaster(props: ToasterProps) {
   return (
@@ -19,7 +20,7 @@ export function Toaster(props: ToasterProps) {
       }}
       toastOptions={{
         classNames: {
-          toast: "border border-border bg-popover text-foreground",
+          toast: 'border border-border bg-popover text-foreground',
         },
       }}
       {...props}

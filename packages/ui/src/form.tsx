@@ -1,51 +1,33 @@
-"use client";
+'use client';
+
 // style-check-allow-primitive-override -- control-composition
+import type * as LabelPrimitive from '@radix-ui/react-label';
+import type { VariantProps } from 'class-variance-authority';
+import type { ControllerProps, FieldPath, FieldValues, FormProviderProps } from 'react-hook-form';
+import * as React from 'react';
+import { Slot } from '@radix-ui/react-slot';
+import { cva } from 'class-variance-authority';
+import { Check, ChevronDown, Info, Plus, X } from 'lucide-react';
+import { Controller, FormProvider, useFormContext } from 'react-hook-form';
 
-import type { VariantProps } from "class-variance-authority";
-import type {
-  ControllerProps,
-  FieldPath,
-  FieldValues,
-  FormProviderProps,
-} from "react-hook-form";
-import * as React from "react";
-import { cn } from "./cn.js";
-import type * as LabelPrimitive from "@radix-ui/react-label";
-import { Slot } from "@radix-ui/react-slot";
-import { cva } from "class-variance-authority";
-import { Check, ChevronDown, Info, Plus, X } from "lucide-react";
-import { Controller, FormProvider, useFormContext } from "react-hook-form";
-
-import type { ButtonProps } from "./button.js";
-import type { ControlSurface } from "./control-variants.js";
-import { panelTitleStyles, sidebarTextStyles } from "./impression-recipes.js";
-import { Button } from "./button.js";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "./collapsible.js";
-import { Label } from "./label.js";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "./tooltip.js";
+import type { ButtonProps } from './button.js';
+import type { ControlSurface } from './control-variants.js';
+import { Button } from './button.js';
+import { cn } from './cn.js';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './collapsible.js';
+import { panelTitleStyles, sidebarTextStyles } from './impression-recipes.js';
+import { Label } from './label.js';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './tooltip.js';
 
 export type FormSurface = ControlSurface;
-export type FormVariant = "default" | "compact";
-export type FormItemVariant = "default" | "compact" | "inline";
-export type FormSectionVariant = "default" | "divided" | "compact";
-export type FormRowVariant = "stacked" | "inline" | "compact";
-export type FormDisclosureVariant = "advanced" | "quiet" | "info" | "compact";
-export type FormDisclosureMotion = "animated" | "instant";
-export type FormExampleActionVariant =
-  | "select"
-  | "insert"
-  | "suggestion"
-  | "clear";
-export type FormActionsVariant = "end" | "split" | "full" | "stacked";
+export type FormVariant = 'default' | 'compact';
+export type FormItemVariant = 'default' | 'compact' | 'inline';
+export type FormSectionVariant = 'default' | 'divided' | 'compact';
+export type FormRowVariant = 'stacked' | 'inline' | 'compact';
+export type FormDisclosureVariant = 'advanced' | 'quiet' | 'info' | 'compact';
+export type FormDisclosureMotion = 'animated' | 'instant';
+export type FormExampleActionVariant = 'select' | 'insert' | 'suggestion' | 'clear';
+export type FormActionsVariant = 'end' | 'split' | 'full' | 'stacked';
 
 interface FormStyleContextValue {
   surface: FormSurface;
@@ -53,8 +35,8 @@ interface FormStyleContextValue {
 }
 
 const FormStyleContext = React.createContext<FormStyleContextValue>({
-  surface: "app",
-  variant: "default",
+  surface: 'app',
+  variant: 'default',
 });
 
 function useFormStyle(surface?: FormSurface) {
@@ -62,13 +44,9 @@ function useFormStyle(surface?: FormSurface) {
   return { ...context, surface: surface ?? context.surface };
 }
 
-function Form<
-  TFieldValues extends FieldValues,
-  TContext = unknown,
-  TTransformedValues = TFieldValues,
->({
-  surface = "app",
-  variant = "default",
+function Form<TFieldValues extends FieldValues, TContext = unknown, TTransformedValues = TFieldValues>({
+  surface = 'app',
+  variant = 'default',
   ...props
 }: FormProviderProps<TFieldValues, TContext, TTransformedValues> & {
   surface?: FormSurface;
@@ -88,9 +66,7 @@ interface FormFieldContextValue<
   name: TName;
 }
 
-const FormFieldContext = React.createContext<FormFieldContextValue | undefined>(
-  undefined,
-);
+const FormFieldContext = React.createContext<FormFieldContextValue | undefined>(undefined);
 
 const FormField = <
   TFieldValues extends FieldValues = FieldValues,
@@ -107,19 +83,15 @@ interface FormItemContextValue {
   id: string;
 }
 
-const FormItemContext = React.createContext<FormItemContextValue | undefined>(
-  undefined,
-);
+const FormItemContext = React.createContext<FormItemContextValue | undefined>(undefined);
 
 const useFormField = () => {
   const fieldContext = React.useContext(FormFieldContext);
   const itemContext = React.useContext(FormItemContext);
   const { getFieldState, formState } = useFormContext();
 
-  if (!fieldContext)
-    throw new Error("useFormField should be used within <FormField>");
-  if (!itemContext)
-    throw new Error("useFormField should be used within <FormItem>");
+  if (!fieldContext) throw new Error('useFormField should be used within <FormField>');
+  if (!itemContext) throw new Error('useFormField should be used within <FormItem>');
 
   const fieldState = getFieldState(fieldContext.name, formState);
   const { id } = itemContext;
@@ -134,40 +106,29 @@ const useFormField = () => {
   };
 };
 
-const formItemVariants = cva("", {
+const formItemVariants = cva('', {
   variants: {
     variant: {
-      default: "space-y-2",
-      compact: "space-y-1",
-      inline: "flex items-start justify-between gap-4",
+      default: 'space-y-2',
+      compact: 'space-y-1',
+      inline: 'flex items-start justify-between gap-4',
     },
   },
-  defaultVariants: { variant: "default" },
+  defaultVariants: { variant: 'default' },
 });
 
 type FormItemProps = React.HTMLAttributes<HTMLDivElement> & {
   surface?: FormSurface;
   variant?: FormItemVariant;
-  layout?: "default" | "full" | "choice" | "choiceSpaced";
-  align?: "default" | "center";
+  layout?: 'default' | 'full' | 'choice' | 'choiceSpaced';
+  align?: 'default' | 'center';
 };
 
 const FormItem = React.forwardRef<HTMLDivElement, FormItemProps>(
-  (
-    {
-      className,
-      surface,
-      variant,
-      layout = "default",
-      align = "default",
-      ...props
-    },
-    ref,
-  ) => {
+  ({ className, surface, variant, layout = 'default', align = 'default', ...props }, ref) => {
     const id = React.useId();
     const style = useFormStyle(surface);
-    const resolvedVariant =
-      variant ?? (style.variant === "compact" ? "compact" : "default");
+    const resolvedVariant = variant ?? (style.variant === 'compact' ? 'compact' : 'default');
 
     return (
       <FormItemContext.Provider value={{ id }}>
@@ -175,12 +136,10 @@ const FormItem = React.forwardRef<HTMLDivElement, FormItemProps>(
           ref={ref}
           className={cn(
             formItemVariants({ variant: resolvedVariant }),
-            layout === "full" && "w-full",
-            layout === "choice" &&
-              "flex flex-row items-start space-x-3 space-y-0",
-            layout === "choiceSpaced" &&
-              "mb-4 flex flex-row items-start space-x-3 space-y-0 pt-2",
-            align === "center" && "items-center",
+            layout === 'full' && 'w-full',
+            layout === 'choice' && 'flex flex-row items-start space-x-3 space-y-0',
+            layout === 'choiceSpaced' && 'mb-4 flex flex-row items-start space-x-3 space-y-0 pt-2',
+            align === 'center' && 'items-center',
             className,
           )}
           {...props}
@@ -189,50 +148,32 @@ const FormItem = React.forwardRef<HTMLDivElement, FormItemProps>(
     );
   },
 );
-FormItem.displayName = "FormItem";
+FormItem.displayName = 'FormItem';
 
-const formLabelVariants = cva(
-  "peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
-  {
-    variants: {
-      surface: {
-        app: sidebarTextStyles,
-        auth: "text-mono-700 dark:text-mono-200",
-      },
-      variant: {
-        default: "text-sm font-medium leading-none",
-        choice: "text-sm font-normal leading-5",
-      },
+const formLabelVariants = cva('peer-disabled:cursor-not-allowed peer-disabled:opacity-70', {
+  variants: {
+    surface: {
+      app: sidebarTextStyles,
+      auth: 'text-mono-700 dark:text-mono-200',
     },
-    defaultVariants: { surface: "app", variant: "default" },
+    variant: {
+      default: 'text-sm font-medium leading-none',
+      choice: 'text-sm font-normal leading-5',
+    },
   },
-);
+  defaultVariants: { surface: 'app', variant: 'default' },
+});
 
-type FormLabelProps = React.ComponentPropsWithoutRef<
-  typeof LabelPrimitive.Root
-> &
-  Omit<VariantProps<typeof formLabelVariants>, "surface" | "variant"> & {
+type FormLabelProps = React.ComponentPropsWithoutRef<typeof LabelPrimitive.Root> &
+  Omit<VariantProps<typeof formLabelVariants>, 'surface' | 'variant'> & {
     surface?: FormSurface;
-    variant?: "default" | "choice";
-    tone?: "default" | "emphasis";
-    preset?: "default" | "settings" | "entity" | "section" | "choice";
+    variant?: 'default' | 'choice';
+    tone?: 'default' | 'emphasis';
+    preset?: 'default' | 'settings' | 'entity' | 'section' | 'choice';
   };
 
-const FormLabel = React.forwardRef<
-  React.ComponentRef<typeof LabelPrimitive.Root>,
-  FormLabelProps
->(
-  (
-    {
-      className,
-      surface,
-      variant = "default",
-      tone = "default",
-      preset = "default",
-      ...props
-    },
-    ref,
-  ) => {
+const FormLabel = React.forwardRef<React.ComponentRef<typeof LabelPrimitive.Root>, FormLabelProps>(
+  ({ className, surface, variant = 'default', tone = 'default', preset = 'default', ...props }, ref) => {
     const { error, formItemId } = useFormField();
     const style = useFormStyle(surface);
 
@@ -241,12 +182,12 @@ const FormLabel = React.forwardRef<
         ref={ref}
         className={cn(
           formLabelVariants({ surface: style.surface, variant }),
-          error && "text-destructive",
-          tone === "emphasis" && "text-mono-800 dark:text-mono-100",
-          preset === "settings" && "mb-1",
-          preset === "entity" && "pl-2 text-xs",
-          preset === "section" && "text-base",
-          preset === "choice" && "font-normal",
+          error && 'text-destructive',
+          tone === 'emphasis' && 'text-mono-800 dark:text-mono-100',
+          preset === 'settings' && 'mb-1',
+          preset === 'entity' && 'pl-2 text-xs',
+          preset === 'section' && 'text-base',
+          preset === 'choice' && 'font-normal',
           className,
         )}
         htmlFor={formItemId}
@@ -255,73 +196,64 @@ const FormLabel = React.forwardRef<
     );
   },
 );
-FormLabel.displayName = "FormLabel";
+FormLabel.displayName = 'FormLabel';
 
-const FormControl = React.forwardRef<
-  React.ComponentRef<typeof Slot>,
-  React.ComponentPropsWithoutRef<typeof Slot>
->((props, ref) => {
-  const { error, formItemId, formDescriptionId, formMessageId } =
-    useFormField();
+const FormControl = React.forwardRef<React.ComponentRef<typeof Slot>, React.ComponentPropsWithoutRef<typeof Slot>>(
+  (props, ref) => {
+    const { error, formItemId, formDescriptionId, formMessageId } = useFormField();
 
-  return (
-    <Slot
-      ref={ref}
-      id={formItemId}
-      aria-describedby={
-        !error ? formDescriptionId : `${formDescriptionId} ${formMessageId}`
-      }
-      aria-invalid={Boolean(error)}
-      {...props}
-    />
-  );
-});
-FormControl.displayName = "FormControl";
+    return (
+      <Slot
+        ref={ref}
+        id={formItemId}
+        aria-describedby={!error ? formDescriptionId : `${formDescriptionId} ${formMessageId}`}
+        aria-invalid={Boolean(error)}
+        {...props}
+      />
+    );
+  },
+);
+FormControl.displayName = 'FormControl';
 
 type FormDescriptionProps = React.HTMLAttributes<HTMLParagraphElement> & {
   surface?: FormSurface;
-  variant?: "default" | "inline";
-  preset?: "default" | "settings";
+  variant?: 'default' | 'inline';
+  preset?: 'default' | 'settings';
 };
 
-const FormDescription = React.forwardRef<
-  HTMLParagraphElement,
-  FormDescriptionProps
->(({ className, surface, variant, preset = "default", ...props }, ref) => {
-  const { formDescriptionId } = useFormField();
-  const style = useFormStyle(surface);
-  const resolvedVariant =
-    variant ?? (style.variant === "compact" ? "inline" : "default");
+const FormDescription = React.forwardRef<HTMLParagraphElement, FormDescriptionProps>(
+  ({ className, surface, variant, preset = 'default', ...props }, ref) => {
+    const { formDescriptionId } = useFormField();
+    const style = useFormStyle(surface);
+    const resolvedVariant = variant ?? (style.variant === 'compact' ? 'inline' : 'default');
 
-  return (
-    <p
-      ref={ref}
-      id={formDescriptionId}
-      className={cn(
-        resolvedVariant === "default" ? "text-sm" : "text-xs",
-        style.surface === "app"
-          ? "text-muted-foreground"
-          : "text-mono-500 dark:text-mono-400",
-        preset === "settings" && "pr-10",
-        className,
-      )}
-      {...props}
-    />
-  );
-});
-FormDescription.displayName = "FormDescription";
+    return (
+      <p
+        ref={ref}
+        id={formDescriptionId}
+        className={cn(
+          resolvedVariant === 'default' ? 'text-sm' : 'text-xs',
+          style.surface === 'app' ? 'text-muted-foreground' : 'text-mono-500 dark:text-mono-400',
+          preset === 'settings' && 'pr-10',
+          className,
+        )}
+        {...props}
+      />
+    );
+  },
+);
+FormDescription.displayName = 'FormDescription';
 
 type FormMessageProps = React.HTMLAttributes<HTMLParagraphElement> & {
   surface?: FormSurface;
-  variant?: "default" | "compact";
+  variant?: 'default' | 'compact';
 };
 
 const FormMessage = React.forwardRef<HTMLParagraphElement, FormMessageProps>(
   ({ className, children, surface, variant, ...props }, ref) => {
     const { error, formMessageId } = useFormField();
     const style = useFormStyle(surface);
-    const resolvedVariant =
-      variant ?? (style.variant === "compact" ? "compact" : "default");
+    const resolvedVariant = variant ?? (style.variant === 'compact' ? 'compact' : 'default');
     const body = error?.message?.length ? error.message : children;
 
     if (!body) return null;
@@ -331,8 +263,8 @@ const FormMessage = React.forwardRef<HTMLParagraphElement, FormMessageProps>(
         ref={ref}
         id={formMessageId}
         className={cn(
-          "font-medium text-destructive",
-          resolvedVariant === "default" ? "pb-2 text-sm" : "text-xs",
+          'font-medium text-destructive',
+          resolvedVariant === 'default' ? 'pb-2 text-sm' : 'text-xs',
           className,
         )}
         {...props}
@@ -342,23 +274,23 @@ const FormMessage = React.forwardRef<HTMLParagraphElement, FormMessageProps>(
     );
   },
 );
-FormMessage.displayName = "FormMessage";
+FormMessage.displayName = 'FormMessage';
 
-const formSectionVariants = cva("", {
+const formSectionVariants = cva('', {
   variants: {
     variant: {
-      default: "space-y-4",
-      divided: "space-y-4 border-b pb-4",
-      compact: "space-y-2",
+      default: 'space-y-4',
+      divided: 'space-y-4 border-b pb-4',
+      compact: 'space-y-2',
     },
   },
-  defaultVariants: { variant: "default" },
+  defaultVariants: { variant: 'default' },
 });
 
 type FormSectionProps = React.HTMLAttributes<HTMLElement> & {
   action?: React.ReactNode;
   description?: React.ReactNode;
-  headingAs?: "h2" | "h3";
+  headingAs?: 'h2' | 'h3';
   surface?: FormSurface;
   title?: React.ReactNode;
   variant?: FormSectionVariant;
@@ -371,10 +303,10 @@ const FormSection = React.forwardRef<HTMLElement, FormSectionProps>(
       children,
       className,
       description,
-      headingAs: Heading = "h2",
+      headingAs: Heading = 'h2',
       surface,
       title,
-      variant = "default",
+      variant = 'default',
       ...props
     },
     ref,
@@ -382,11 +314,7 @@ const FormSection = React.forwardRef<HTMLElement, FormSectionProps>(
     const style = useFormStyle(surface);
 
     return (
-      <section
-        ref={ref}
-        className={cn(formSectionVariants({ variant }), className)}
-        {...props}
-      >
+      <section ref={ref} className={cn(formSectionVariants({ variant }), className)} {...props}>
         {/* Preserve the original truthy-content test, including empty strings. */}
         {/* eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing */}
         {(title || description || action) && (
@@ -395,9 +323,9 @@ const FormSection = React.forwardRef<HTMLElement, FormSectionProps>(
               {title && (
                 <Heading
                   className={cn(
-                    style.surface === "app"
-                      ? cn("text-xl font-semibold", panelTitleStyles)
-                      : "font-inter text-lg font-semibold text-mono-900 dark:text-white",
+                    style.surface === 'app'
+                      ? cn('text-xl font-semibold', panelTitleStyles)
+                      : 'font-inter text-lg font-semibold text-mono-900 dark:text-white',
                   )}
                 >
                   {title}
@@ -406,10 +334,8 @@ const FormSection = React.forwardRef<HTMLElement, FormSectionProps>(
               {description && (
                 <p
                   className={cn(
-                    "text-sm",
-                    style.surface === "app"
-                      ? "text-muted-foreground"
-                      : "text-mono-600 dark:text-mono-300",
+                    'text-sm',
+                    style.surface === 'app' ? 'text-muted-foreground' : 'text-mono-600 dark:text-mono-300',
                   )}
                 >
                   {description}
@@ -424,17 +350,17 @@ const FormSection = React.forwardRef<HTMLElement, FormSectionProps>(
     );
   },
 );
-FormSection.displayName = "FormSection";
+FormSection.displayName = 'FormSection';
 
-const formRowVariants = cva("", {
+const formRowVariants = cva('', {
   variants: {
     variant: {
-      stacked: "space-y-2",
-      inline: "flex items-start justify-between gap-4",
-      compact: "space-y-1",
+      stacked: 'space-y-2',
+      inline: 'flex items-start justify-between gap-4',
+      compact: 'space-y-1',
     },
   },
-  defaultVariants: { variant: "stacked" },
+  defaultVariants: { variant: 'stacked' },
 });
 
 type FormRowProps = React.HTMLAttributes<HTMLDivElement> & {
@@ -447,20 +373,7 @@ type FormRowProps = React.HTMLAttributes<HTMLDivElement> & {
 };
 
 const FormRow = React.forwardRef<HTMLDivElement, FormRowProps>(
-  (
-    {
-      action,
-      children,
-      className,
-      controlId,
-      description,
-      label,
-      surface,
-      variant = "stacked",
-      ...props
-    },
-    ref,
-  ) => {
+  ({ action, children, className, controlId, description, label, surface, variant = 'stacked', ...props }, ref) => {
     const style = useFormStyle(surface);
     const copy =
       label || description ? (
@@ -468,27 +381,17 @@ const FormRow = React.forwardRef<HTMLDivElement, FormRowProps>(
           {label && (
             <Label
               htmlFor={controlId}
-              className={cn(
-                style.surface === "app"
-                  ? sidebarTextStyles
-                  : "text-mono-700 dark:text-mono-200",
-              )}
+              className={cn(style.surface === 'app' ? sidebarTextStyles : 'text-mono-700 dark:text-mono-200')}
             >
               {label}
             </Label>
           )}
-          {description && (
-            <p className="text-sm text-muted-foreground">{description}</p>
-          )}
+          {description && <p className="text-sm text-muted-foreground">{description}</p>}
         </div>
       ) : null;
 
     return (
-      <div
-        ref={ref}
-        className={cn(formRowVariants({ variant }), className)}
-        {...props}
-      >
+      <div ref={ref} className={cn(formRowVariants({ variant }), className)} {...props}>
         {copy}
         {children}
         {action}
@@ -496,13 +399,10 @@ const FormRow = React.forwardRef<HTMLDivElement, FormRowProps>(
     );
   },
 );
-FormRow.displayName = "FormRow";
+FormRow.displayName = 'FormRow';
 
-type FormDisclosureProps = Omit<
-  React.HTMLAttributes<HTMLDivElement>,
-  "onChange" | "title"
-> & {
-  contentLayout?: "default" | "indented" | "fields";
+type FormDisclosureProps = Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange' | 'title'> & {
+  contentLayout?: 'default' | 'indented' | 'fields';
   defaultOpen?: boolean;
   disabled?: boolean;
   label: React.ReactNode;
@@ -512,18 +412,15 @@ type FormDisclosureProps = Omit<
   surface?: FormSurface;
   title?: React.ReactNode;
   tooltipContent?: React.ReactNode;
-  tooltipSide?: "top" | "right" | "bottom" | "left";
+  tooltipSide?: 'top' | 'right' | 'bottom' | 'left';
   variant?: FormDisclosureVariant;
 };
 
-function disclosureButtonAppearance(
-  surface: FormSurface,
-  variant: FormDisclosureVariant,
-): ButtonProps {
-  if (surface === "auth") return { surface: "auth", variant: "secondary" };
+function disclosureButtonAppearance(surface: FormSurface, variant: FormDisclosureVariant): ButtonProps {
+  if (surface === 'auth') return { surface: 'auth', variant: 'secondary' };
   return {
-    surface: "app",
-    variant: variant === "quiet" || variant === "info" ? "ghost" : "secondary",
+    surface: 'app',
+    variant: variant === 'quiet' || variant === 'info' ? 'ghost' : 'secondary',
   };
 }
 
@@ -532,18 +429,18 @@ const FormDisclosure = React.forwardRef<HTMLDivElement, FormDisclosureProps>(
     {
       children,
       className,
-      contentLayout = "default",
+      contentLayout = 'default',
       defaultOpen,
       disabled,
       label,
-      motion = "animated",
+      motion = 'animated',
       onOpenChange,
       open,
       surface,
       title,
       tooltipContent,
-      tooltipSide = "bottom",
-      variant = "advanced",
+      tooltipSide = 'bottom',
+      variant = 'advanced',
       ...props
     },
     ref,
@@ -555,14 +452,14 @@ const FormDisclosure = React.forwardRef<HTMLDivElement, FormDisclosureProps>(
       <Button
         {...appearance}
         type="button"
-        size={variant === "compact" || variant === "info" ? "xs" : "default"}
+        size={variant === 'compact' || variant === 'info' ? 'xs' : 'default'}
         aria-controls={contentId}
         preset="formDisclosure"
         align="between"
-        width={variant === "advanced" || variant === "quiet" ? "full" : "fit"}
+        width={variant === 'advanced' || variant === 'quiet' ? 'full' : 'fit'}
       >
         <span className="flex items-center gap-2">
-          {variant === "info" && <Info className="h-4 w-4" />}
+          {variant === 'info' && <Info className="h-4 w-4" />}
           {label}
         </span>
         <ChevronDown className="h-4 w-4 transition-transform group-data-[state=open]/disclosure:rotate-180" />
@@ -591,22 +488,13 @@ const FormDisclosure = React.forwardRef<HTMLDivElement, FormDisclosureProps>(
         <div ref={ref} className={className} {...props}>
           {title ? (
             <div className="inline-flex items-center pt-0">
-              <h2
-                className={cn("pr-2 text-lg font-semibold", sidebarTextStyles)}
-              >
-                {title}
-              </h2>
+              <h2 className={cn('pr-2 text-lg font-semibold', sidebarTextStyles)}>{title}</h2>
               {trigger}
             </div>
           ) : (
             trigger
           )}
-          <CollapsibleContent
-            id={contentId}
-            preset="formDisclosure"
-            motion={motion}
-            layout={contentLayout}
-          >
+          <CollapsibleContent id={contentId} preset="formDisclosure" motion={motion} layout={contentLayout}>
             {children}
           </CollapsibleContent>
         </div>
@@ -614,53 +502,45 @@ const FormDisclosure = React.forwardRef<HTMLDivElement, FormDisclosureProps>(
     );
   },
 );
-FormDisclosure.displayName = "FormDisclosure";
+FormDisclosure.displayName = 'FormDisclosure';
 
 type FormExampleActionProps = Omit<
   React.ComponentPropsWithoutRef<typeof Button>,
-  "surface" | "variant" | "state" | "preset" | "className" | "style"
+  'surface' | 'variant' | 'state' | 'preset' | 'className' | 'style'
 > & {
   className?: never;
   style?: never;
   icon?: React.ReactNode;
-  state?: "default" | "selected";
+  state?: 'default' | 'selected';
   tooltipContent?: React.ReactNode;
-  tooltipSide?: "top" | "right" | "bottom" | "left";
+  tooltipSide?: 'top' | 'right' | 'bottom' | 'left';
   variant?: FormExampleActionVariant;
-  placement?: "default" | "field";
+  placement?: 'default' | 'field';
 };
 
-const FormExampleAction = React.forwardRef<
-  HTMLButtonElement,
-  FormExampleActionProps
->(
+const FormExampleAction = React.forwardRef<HTMLButtonElement, FormExampleActionProps>(
   (
     {
       children,
       icon,
       size,
-      state = "default",
+      state = 'default',
       tooltipContent,
-      tooltipSide = "bottom",
-      variant = "select",
-      placement = "default",
+      tooltipSide = 'bottom',
+      variant = 'select',
+      placement = 'default',
       ...props
     },
     ref,
   ) => {
     const appearance: ButtonProps = {
-      surface: "app",
-      variant:
-        variant === "insert"
-          ? "quiet"
-          : variant === "clear"
-            ? "ghost"
-            : "secondary",
+      surface: 'app',
+      variant: variant === 'insert' ? 'quiet' : variant === 'clear' ? 'ghost' : 'secondary',
     };
     const defaultIcon =
-      variant === "select" ? (
-        <Check className={cn("h-4 w-4", state !== "selected" && "opacity-0")} />
-      ) : variant === "insert" || variant === "suggestion" ? (
+      variant === 'select' ? (
+        <Check className={cn('h-4 w-4', state !== 'selected' && 'opacity-0')} />
+      ) : variant === 'insert' || variant === 'suggestion' ? (
         <Plus className="h-4 w-4" />
       ) : (
         <X className="h-4 w-4" />
@@ -671,25 +551,12 @@ const FormExampleAction = React.forwardRef<
         ref={ref}
         {...props}
         {...appearance}
-        type={props.type ?? "button"}
-        size={
-          size ??
-          (variant === "clear"
-            ? "iconSm"
-            : variant === "suggestion"
-              ? "default"
-              : "xs")
-        }
-        state={state === "selected" ? "selected" : "default"}
-        aria-pressed={variant === "select" ? state === "selected" : undefined}
+        type={props.type ?? 'button'}
+        size={size ?? (variant === 'clear' ? 'iconSm' : variant === 'suggestion' ? 'default' : 'xs')}
+        state={state === 'selected' ? 'selected' : 'default'}
+        aria-pressed={variant === 'select' ? state === 'selected' : undefined}
         gap="standard"
-        preset={
-          variant === "suggestion"
-            ? "formSuggestion"
-            : placement === "field"
-              ? "formClear"
-              : "default"
-        }
+        preset={variant === 'suggestion' ? 'formSuggestion' : placement === 'field' ? 'formClear' : 'default'}
         className={undefined}
         style={undefined}
       >
@@ -710,44 +577,40 @@ const FormExampleAction = React.forwardRef<
     );
   },
 );
-FormExampleAction.displayName = "FormExampleAction";
+FormExampleAction.displayName = 'FormExampleAction';
 
-const formActionsVariants = cva("flex gap-2", {
+const formActionsVariants = cva('flex gap-2', {
   variants: {
     variant: {
-      end: "justify-end",
-      split: "[&>*]:flex-1",
-      full: "flex-col [&>*]:w-full",
-      stacked: "flex-col-reverse sm:flex-row sm:justify-end",
+      end: 'justify-end',
+      split: '[&>*]:flex-1',
+      full: 'flex-col [&>*]:w-full',
+      stacked: 'flex-col-reverse sm:flex-row sm:justify-end',
     },
   },
-  defaultVariants: { variant: "end" },
+  defaultVariants: { variant: 'end' },
 });
 
 type FormActionsProps = React.HTMLAttributes<HTMLDivElement> & {
   variant?: FormActionsVariant;
-  preset?: "default" | "inline";
+  preset?: 'default' | 'inline';
 };
 
 const FormActions = React.forwardRef<HTMLDivElement, FormActionsProps>(
-  ({ className, variant = "end", preset = "default", ...props }, ref) => (
+  ({ className, variant = 'end', preset = 'default', ...props }, ref) => (
     <div
       ref={ref}
-      className={cn(
-        formActionsVariants({ variant }),
-        preset === "inline" && "items-center pr-2",
-        className,
-      )}
+      className={cn(formActionsVariants({ variant }), preset === 'inline' && 'items-center pr-2', className)}
       {...props}
     />
   ),
 );
-FormActions.displayName = "FormActions";
+FormActions.displayName = 'FormActions';
 
-export type QuestionFieldStatus = "idle" | "saving" | "saved" | "error";
+export type QuestionFieldStatus = 'idle' | 'saving' | 'saved' | 'error';
 
 const questionLinkClassName =
-  "inline h-auto p-0 align-baseline text-sm font-normal text-mono-700 underline decoration-mono-300 underline-offset-4 transition-colors hover:text-mono-900 dark:text-mono-300 dark:decoration-mono-600 dark:hover:text-mono-100";
+  'inline h-auto p-0 align-baseline text-sm font-normal text-mono-700 underline decoration-mono-300 underline-offset-4 transition-colors hover:text-mono-900 dark:text-mono-300 dark:decoration-mono-600 dark:hover:text-mono-100';
 
 interface QuestionFieldProps {
   /** Id of the control passed as children, so the question labels it. */
@@ -771,7 +634,7 @@ function QuestionField({
   question,
   description,
   examples,
-  status = "idle",
+  status = 'idle',
   error,
   children,
 }: QuestionFieldProps) {
@@ -780,18 +643,15 @@ function QuestionField({
   return (
     <div className="flex flex-col">
       <div className="flex items-baseline justify-between gap-4">
-        <label
-          htmlFor={controlId}
-          className={cn("text-base font-medium", sidebarTextStyles)}
-        >
+        <label htmlFor={controlId} className={cn('text-base font-medium', sidebarTextStyles)}>
           {question}
         </label>
         <span
           aria-live="polite"
           className="inline-flex shrink-0 items-center gap-1 text-xs text-mono-500 dark:text-mono-400"
         >
-          {status === "saving" && "Saving"}
-          {status === "saved" && (
+          {status === 'saving' && 'Saving'}
+          {status === 'saved' && (
             <>
               <Check className="h-3.5 w-3.5" />
               Saved
@@ -802,7 +662,7 @@ function QuestionField({
       {(description ?? examples) && (
         <p className="mt-0.5 text-sm text-mono-500 dark:text-mono-400">
           {description}
-          {description && examples && " "}
+          {description && examples && ' '}
           {examples && (
             <Button
               type="button"
@@ -839,26 +699,14 @@ function QuestionField({
 }
 
 /** One example answer inside `QuestionField` examples, with a "Use" action that fills the answer. */
-function QuestionExample({
-  children,
-  onUse,
-}: {
-  children: React.ReactNode;
-  onUse?: () => void;
-}) {
+function QuestionExample({ children, onUse }: { children: React.ReactNode; onUse?: () => void }) {
   return (
     <p>
       {children}
       {onUse && (
         <>
-          {" "}
-          <Button
-            type="button"
-            variant="link"
-            size="auto"
-            className={questionLinkClassName}
-            onClick={onUse}
-          >
+          {' '}
+          <Button type="button" variant="link" size="auto" className={questionLinkClassName} onClick={onUse}>
             Use
           </Button>
         </>
@@ -872,21 +720,12 @@ const QuestionSection = React.forwardRef<
   HTMLElement,
   { id?: string; title?: React.ReactNode; children: React.ReactNode }
 >(({ id, title, children }, ref) => (
-  <section
-    ref={ref}
-    id={id}
-    data-question-section={id}
-    className="scroll-mt-8 pt-12 first:pt-8"
-  >
-    {title && (
-      <h2 className={cn("mb-6 text-lg font-semibold", sidebarTextStyles)}>
-        {title}
-      </h2>
-    )}
+  <section ref={ref} id={id} data-question-section={id} className="scroll-mt-8 pt-12 first:pt-8">
+    {title && <h2 className={cn('mb-6 text-lg font-semibold', sidebarTextStyles)}>{title}</h2>}
     <div className="space-y-10">{children}</div>
   </section>
 ));
-QuestionSection.displayName = "QuestionSection";
+QuestionSection.displayName = 'QuestionSection';
 
 export {
   Form,

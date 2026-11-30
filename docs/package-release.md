@@ -1,5 +1,31 @@
 # Package release and consumption
 
+## Preparing UI snapshots
+
+Impression `packages/ui` is the authoritative editable UI source. Its workspace
+consumer needs no public release. Other applications retain exact npm versions
+and use those versions in development and production.
+
+After committing UI changes in Impression, run:
+
+```sh
+pnpm ui:export --ref <impression-commit> --out <new-staging-directory> --version <release-version>
+```
+
+Review the staged allowlisted UI files in a ctx9-web release branch. The exporter
+records the source revision and SHA-256 file hashes in `snapshot.json`; it removes
+the local private flag, selects the public version and adds the archive build
+hook. Replace the UI snapshot as a whole, including removal of retired files.
+Do not copy private application files, history, credentials or build artifacts.
+Do not edit generated UI components here or automatically sync every app push.
+
+Keep all three public package versions aligned under the existing release policy.
+Run complete checks and isolated archive installation. Matt must confirm before
+publishing through the protected immutable tag workflow below. A snapshot import
+or package release does not deploy applications. Identity and web-auth continue
+to be developed here. The retired sibling-development helper requires a breaking
+public release when its removal is first published; do not reuse version 10.1.0.
+
 ## 10.1.0 Button hover and chat icon
 
 Every Button variant exposes `group/btn`, including native buttons, `href`
@@ -82,7 +108,7 @@ three packages match the retained CI bytes; Cosign verifies their provenance
 against the exact workflow, tag and source commit. See the
 [read-back receipt](evidence/public-npm-9.3.1-2026-10-21.json).
 
-GitHub `ContextNine/ctx9-web` is the canonical source. New releases beginning with the public-distribution candidate 9.0.1 target public npm through `.github/workflows/publish.yml`. GitLab continues to check mirrored refs and retains historical private releases. It does not publish new versions. See [public distribution](public-distribution.md) for publication requirements and current acceptance state.
+GitHub `ContextNine/ctx9-web` is the public release source; UI implementation is owned by Impression `packages/ui`. New releases beginning with the public-distribution candidate 9.0.1 target public npm through `.github/workflows/publish.yml`. GitLab continues to check mirrored refs and retains historical private releases. It does not publish new versions. See [public distribution](public-distribution.md) for publication requirements and current acceptance state.
 
 The historical private-release procedures and evidence below describe versions through 9.0.0. They are not the publication procedure for new versions.
 

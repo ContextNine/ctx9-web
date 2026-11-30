@@ -2,6 +2,10 @@
 
 Reference repository: Impression
 
+From the workspace migration onward, editable UI source lives in Impression
+`packages/ui`. Future imports include `packages/ui/snapshot.json` with the exact
+source commit and file hashes. Historical provenance below remains retained.
+
 NewChatIcon moves Impression `f58e456c`'s Lucide square pen into the shared
 package. The 2.5 stroke, visible overflow, full-contrast hover colour and
 reduced-motion colour-only behavior are retained. Matt's November 23 request

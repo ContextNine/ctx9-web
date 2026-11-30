@@ -1,5 +1,14 @@
-"use client";
+'use client';
 
+import type {
+  OnChangeFn,
+  PaginationState,
+  RowData,
+  SortingState,
+  TableOptions,
+  VisibilityState,
+} from '@tanstack/react-table';
+import * as React from 'react';
 import {
   createColumnHelper,
   flexRender,
@@ -8,44 +17,17 @@ import {
   getPaginationRowModel,
   getSortedRowModel,
   useReactTable,
-  type TableOptions,
-  type VisibilityState,
-  type OnChangeFn,
-  type PaginationState,
-  type RowData,
-  type SortingState,
-} from "@tanstack/react-table";
-import {
-  ArrowDown,
-  ArrowUp,
-  ArrowUpDown,
-  ChevronLeft,
-  ChevronRight,
-  Columns3,
-} from "lucide-react";
-import * as React from "react";
+} from '@tanstack/react-table';
+import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight, Columns3 } from 'lucide-react';
 
-import { Button } from "./button.js";
-import { cn } from "./cn.js";
-import { Input } from "./input.js";
-import { NavigationLink } from "./navigation.js";
-import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-} from "./dropdown-menu.js";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "./table.js";
+import { Button } from './button.js';
+import { cn } from './cn.js';
+import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuTrigger } from './dropdown-menu.js';
+import { Input } from './input.js';
+import { NavigationLink } from './navigation.js';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './table.js';
 
-export type DataTableColumn<TData extends RowData> =
-  TableOptions<TData>["columns"][number];
+export type DataTableColumn<TData extends RowData> = TableOptions<TData>['columns'][number];
 
 export function createDataTableColumnHelper<TData extends RowData>() {
   return createColumnHelper<TData>();
@@ -116,8 +98,7 @@ export function DataTable<TData extends RowData>({
     pageIndex: 0,
     pageSize: 25,
   });
-  const [columnVisibility, setColumnVisibility] =
-    React.useState<VisibilityState>({});
+  const [columnVisibility, setColumnVisibility] = React.useState<VisibilityState>({});
 
   const table = useReactTable({
     getCoreRowModel: getCoreRowModel(),
@@ -130,9 +111,7 @@ export function DataTable<TData extends RowData>({
       sorting: controlledSorting ?? sorting,
       pagination: controlledPagination ?? pagination,
       columnVisibility: controlledVisibility ?? columnVisibility,
-      columnFilters: filter?.value
-        ? [{ id: filter.columnId, value: filter.value }]
-        : [],
+      columnFilters: filter?.value ? [{ id: filter.columnId, value: filter.value }] : [],
     },
     getRowId,
     onSortingChange: onSortingChange ?? setSorting,
@@ -144,18 +123,12 @@ export function DataTable<TData extends RowData>({
     ...(rowCount === undefined ? {} : { rowCount }),
   });
 
-  const hideableColumns = columnMenu
-    ? table.getAllColumns().filter((column) => column.getCanHide())
-    : [];
-  const hasToolbar =
-    heading !== undefined || filter !== undefined || hideableColumns.length > 0;
+  const hideableColumns = columnMenu ? table.getAllColumns().filter((column) => column.getCanHide()) : [];
+  const hasToolbar = heading !== undefined || filter !== undefined || hideableColumns.length > 0;
   const navigable = Boolean(rowHref ?? onRowNavigate);
 
   return (
-    <section
-      aria-busy={isFetching || undefined}
-      className={cn("grid min-w-0 gap-3", className)}
-    >
+    <section aria-busy={isFetching || undefined} className={cn('grid min-w-0 gap-3', className)}>
       {hasToolbar && (
         <div className="flex flex-wrap items-center gap-2">
           {heading}
@@ -178,12 +151,7 @@ export function DataTable<TData extends RowData>({
             <div className="ml-auto">
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    icon={Columns3}
-                  >
+                  <Button type="button" variant="ghost" size="sm" icon={Columns3}>
                     Columns
                   </Button>
                 </DropdownMenuTrigger>
@@ -196,9 +164,7 @@ export function DataTable<TData extends RowData>({
                         column.toggleVisibility(value);
                       }}
                     >
-                      {typeof column.columnDef.header === "string"
-                        ? column.columnDef.header
-                        : column.id}
+                      {typeof column.columnDef.header === 'string' ? column.columnDef.header : column.id}
                     </DropdownMenuCheckboxItem>
                   ))}
                 </DropdownMenuContent>
@@ -216,11 +182,7 @@ export function DataTable<TData extends RowData>({
                 {headerGroup.headers.map((header) => {
                   const sorted = header.column.getIsSorted();
                   return (
-                    <TableHead
-                      key={header.id}
-                      colSpan={header.colSpan}
-                      className="px-4 text-xs"
-                    >
+                    <TableHead key={header.id} colSpan={header.colSpan} className="px-4 text-xs">
                       {header.isPlaceholder ? null : header.column.getCanSort() ? (
                         <Button
                           type="button"
@@ -230,17 +192,11 @@ export function DataTable<TData extends RowData>({
                           className="group/sort"
                           onClick={header.column.getToggleSortingHandler()}
                         >
-                          {flexRender(
-                            header.column.columnDef.header,
-                            header.getContext(),
-                          )}
-                          {sorted === "asc" ? (
+                          {flexRender(header.column.columnDef.header, header.getContext())}
+                          {sorted === 'asc' ? (
                             <ArrowUp aria-hidden="true" className="size-3.5" />
-                          ) : sorted === "desc" ? (
-                            <ArrowDown
-                              aria-hidden="true"
-                              className="size-3.5"
-                            />
+                          ) : sorted === 'desc' ? (
+                            <ArrowDown aria-hidden="true" className="size-3.5" />
                           ) : (
                             <ArrowUpDown
                               aria-hidden="true"
@@ -249,10 +205,7 @@ export function DataTable<TData extends RowData>({
                           )}
                         </Button>
                       ) : (
-                        flexRender(
-                          header.column.columnDef.header,
-                          header.getContext(),
-                        )
+                        flexRender(header.column.columnDef.header, header.getContext())
                       )}
                     </TableHead>
                   );
@@ -273,12 +226,12 @@ export function DataTable<TData extends RowData>({
                   tabIndex={!rowHref && onRowNavigate ? 0 : undefined}
                   aria-label={rowHref ? undefined : rowLabel?.(row.original)}
                   className={cn(
-                    "border-b border-border last:border-b-0",
+                    'border-b border-border last:border-b-0',
                     navigable &&
-                      "group/row cursor-pointer hover:bg-mono-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus dark:hover:bg-mono-930 has-[[data-row-link]:focus-visible]:bg-mono-100 dark:has-[[data-row-link]:focus-visible]:bg-mono-930",
+                      'group/row cursor-pointer hover:bg-mono-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus has-[[data-row-link]:focus-visible]:bg-mono-100 dark:hover:bg-mono-930 dark:has-[[data-row-link]:focus-visible]:bg-mono-930',
                     // Cell controls sit above the stretched row link.
                     rowHref &&
-                      "relative [&_:is(a,button,input,select,textarea,[role=button]):not([data-row-link])]:relative [&_:is(a,button,input,select,textarea,[role=button]):not([data-row-link])]:z-10",
+                      'relative [&_:is(a,button,input,select,textarea,[role=button]):not([data-row-link])]:relative [&_:is(a,button,input,select,textarea,[role=button]):not([data-row-link])]:z-10',
                   )}
                   onPointerEnter={() => {
                     onRowIntent?.(row.original);
@@ -290,16 +243,14 @@ export function DataTable<TData extends RowData>({
                     if (rowHref) return;
                     if (
                       event.target instanceof Element &&
-                      event.target.closest(
-                        "button, a, input, select, textarea, [role=button]",
-                      )
+                      event.target.closest('button, a, input, select, textarea, [role=button]')
                     )
                       return;
                     onRowNavigate?.(row.original);
                   }}
                   onKeyDown={(event) => {
                     if (rowHref || event.target !== event.currentTarget) return;
-                    if (event.key !== "Enter" && event.key !== " ") return;
+                    if (event.key !== 'Enter' && event.key !== ' ') return;
                     event.preventDefault();
                     onRowNavigate?.(row.original);
                   }}
@@ -308,16 +259,11 @@ export function DataTable<TData extends RowData>({
                     <TableCell
                       key={cell.id}
                       className={cn(
-                        "px-4 py-2.5",
-                        index === 0
-                          ? "font-medium text-foreground"
-                          : "text-mono-700 dark:text-mono-300",
+                        'px-4 py-2.5',
+                        index === 0 ? 'font-medium text-foreground' : 'text-mono-700 dark:text-mono-300',
                       )}
                     >
-                      {flexRender(
-                        cell.column.columnDef.cell,
-                        cell.getContext(),
-                      )}
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </TableCell>
                   ))}
                   {navigable && (
@@ -326,13 +272,10 @@ export function DataTable<TData extends RowData>({
                         <NavigationLink
                           href={rowHref(row.original)}
                           data-row-link=""
-                          aria-label={rowLabel?.(row.original) ?? "Open"}
+                          aria-label={rowLabel?.(row.original) ?? 'Open'}
                           className="text-muted-foreground transition-colors after:absolute after:inset-0 focus-visible:outline-none group-hover/row:text-foreground"
                         >
-                          <ChevronRight
-                            aria-hidden="true"
-                            className="ml-auto size-4"
-                          />
+                          <ChevronRight aria-hidden="true" className="ml-auto size-4" />
                         </NavigationLink>
                       ) : (
                         <ChevronRight
@@ -347,10 +290,7 @@ export function DataTable<TData extends RowData>({
             ) : (
               <TableRow>
                 <TableCell
-                  colSpan={Math.max(
-                    1,
-                    table.getVisibleLeafColumns().length + (navigable ? 1 : 0),
-                  )}
+                  colSpan={Math.max(1, table.getVisibleLeafColumns().length + (navigable ? 1 : 0))}
                   className="h-24 text-center text-muted-foreground"
                 >
                   {emptyMessage}
@@ -361,13 +301,9 @@ export function DataTable<TData extends RowData>({
         </Table>
       </div>
       {table.getPageCount() > 1 && (
-        <nav
-          aria-label="Table pagination"
-          className="flex items-center justify-end gap-2"
-        >
+        <nav aria-label="Table pagination" className="flex items-center justify-end gap-2">
           <span className="mr-2 text-sm text-muted-foreground">
-            Page {table.getState().pagination.pageIndex + 1} of{" "}
-            {table.getPageCount()}
+            Page {table.getState().pagination.pageIndex + 1} of {table.getPageCount()}
           </span>
           <Button
             type="button"

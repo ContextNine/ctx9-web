@@ -1,34 +1,24 @@
-"use client";
+'use client';
 
-import { Check, Copy } from "lucide-react";
-import * as React from "react";
+import * as React from 'react';
+import { Check, Copy } from 'lucide-react';
 
-import { Button, type AppButtonProps } from "./button.js";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "./tooltip.js";
-import type { AppIcon } from "./shell.js";
+import type { AppButtonProps } from './button.js';
+import type { AppIcon } from './shell.js';
+import { Button } from './button.js';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './tooltip.js';
 
-type IconButtonProps = Omit<
-  AppButtonProps,
-  "icon" | "children" | "aria-label" | "size"
-> & {
+type IconButtonProps = Omit<AppButtonProps, 'icon' | 'children' | 'aria-label' | 'size'> & {
   /** Accessible name and tooltip text. */
   label: string;
   icon: AppIcon;
   /** `compact` (28px) keeps table rows at their text height. */
-  size?: "default" | "compact";
+  size?: 'default' | 'compact';
 };
 
 /** A 32px icon-only action whose label is both its accessible name and its tooltip. */
 export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
-  (
-    { label, icon: Icon, variant = "ghost", size = "default", ...props },
-    ref,
-  ) => (
+  ({ label, icon: Icon, variant = 'ghost', size = 'default', ...props }, ref) => (
     <TooltipProvider>
       <Tooltip>
         <TooltipTrigger asChild>
@@ -36,7 +26,7 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
             ref={ref}
             type="button"
             variant={variant}
-            size={size === "compact" ? "icon7" : "iconSm"}
+            size={size === 'compact' ? 'icon7' : 'iconSm'}
             aria-label={label}
             {...props}
           >
@@ -48,18 +38,18 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
     </TooltipProvider>
   ),
 );
-IconButton.displayName = "IconButton";
+IconButton.displayName = 'IconButton';
 
 /** Copies `value` and briefly confirms with a check mark. */
 export function CopyButton({
   value,
-  label = "Copy",
-  variant = "ghost",
+  label = 'Copy',
+  variant = 'ghost',
 }: {
   value: string;
   label?: string;
   /** `secondary` matches neighbouring secondary actions. */
-  variant?: "ghost" | "secondary";
+  variant?: 'ghost' | 'secondary';
 }): React.JSX.Element {
   const [copied, setCopied] = React.useState(false);
   React.useEffect(() => {
@@ -73,7 +63,7 @@ export function CopyButton({
   }, [copied]);
   return (
     <IconButton
-      label={copied ? "Copied" : label}
+      label={copied ? 'Copied' : label}
       icon={copied ? Check : Copy}
       variant={variant}
       onClick={() => {

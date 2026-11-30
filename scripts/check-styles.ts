@@ -22,7 +22,7 @@ for (const forbidden of [
 }
 if (
   !css.includes("color-scheme: light") ||
-  !css.includes('[data-theme="dark"]') ||
+  !/\[data-theme=["']dark["']\]/u.test(css) ||
   !css.includes("--background: 0 0% 100%") ||
   !css.includes("--background: 0 0% 3.9%")
 )
@@ -78,7 +78,10 @@ for (const file of await readdir(uiSource)) {
 }
 
 const buttonSource = await readFile(new URL("button.tsx", uiSource), "utf8");
-for (const expected of ['variant: "primary"', 'loadingLabel = "Working…"']) {
-  if (!buttonSource.includes(expected))
-    throw new Error(`shared-button-contract-missing:${expected}`);
+for (const expected of [
+  /variant:\s*["']primary["']/u,
+  /loadingLabel\s*=\s*["']Working…["']/u,
+]) {
+  if (!expected.test(buttonSource))
+    throw new Error(`shared-button-contract-missing:${String(expected)}`);
 }

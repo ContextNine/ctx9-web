@@ -1,45 +1,38 @@
-"use client";
+'use client';
 
-import type { ButtonHTMLAttributes } from "react";
-import { forwardRef, useState } from "react";
-import { HexColorPicker } from "react-colorful";
-import { ColorSwatch } from "./color-swatch.js";
-import { Input } from "./input.js";
-import { Popover, PopoverContent, PopoverTrigger } from "./popover.js";
+import type { ButtonHTMLAttributes } from 'react';
+import { forwardRef, useState } from 'react';
+import { HexColorPicker } from 'react-colorful';
+
+import { ColorSwatch } from './color-swatch.js';
+import { Input } from './input.js';
+import { Popover, PopoverContent, PopoverTrigger } from './popover.js';
 
 const defaultPresets = [
-  "#000000",
-  "#1A1A1A",
-  "#2C2C2C",
-  "#363636",
-  "#404040",
-  "#4A4A4A",
-  "#1A1A2E",
-  "#2A2A3C",
-  "#595959",
-  "#737373",
-  "#E0E0E0",
-  "#FFFFFF",
+  '#000000',
+  '#1A1A1A',
+  '#2C2C2C',
+  '#363636',
+  '#404040',
+  '#4A4A4A',
+  '#1A1A2E',
+  '#2A2A3C',
+  '#595959',
+  '#737373',
+  '#E0E0E0',
+  '#FFFFFF',
 ];
 
 export type ColorPickerProps = Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
-  | "value"
-  | "onChange"
-  | "onBlur"
-  | "onClick"
-  | "children"
-  | "color"
-  | "rel"
-  | "className"
-  | "style"
+  'value' | 'onChange' | 'onBlur' | 'onClick' | 'children' | 'color' | 'rel' | 'className' | 'style'
 > & {
   value: string;
   onChange: (value: string) => void;
   onBlur?: () => void;
   presets?: readonly string[];
   insideModal?: boolean;
-  layer?: "default" | "raised";
+  layer?: 'default' | 'raised';
   className?: never;
   style?: never;
 };
@@ -54,13 +47,13 @@ export const ColorPicker = forwardRef<HTMLInputElement, ColorPickerProps>(
       name,
       presets = defaultPresets,
       insideModal = false,
-      layer = "default",
+      layer = 'default',
       ...props
     },
     ref,
   ) => {
     const [open, setOpen] = useState(false);
-    const parsedValue = value || "#FFFFFF";
+    const parsedValue = value || '#FFFFFF';
 
     return (
       <Popover onOpenChange={setOpen} open={open}>
@@ -76,7 +69,7 @@ export const ColorPicker = forwardRef<HTMLInputElement, ColorPickerProps>(
             }}
           />
         </PopoverTrigger>
-        <PopoverContent className="w-full z-50" insideModal={insideModal}>
+        <PopoverContent className="z-50 w-full" insideModal={insideModal}>
           <HexColorPicker color={parsedValue} onChange={onChange} />
           <Input
             maxLength={7}
@@ -86,7 +79,7 @@ export const ColorPicker = forwardRef<HTMLInputElement, ColorPickerProps>(
             ref={ref}
             value={parsedValue}
           />
-          <div className="grid grid-cols-6 gap-2 mt-3">
+          <div className="mt-3 grid grid-cols-6 gap-2">
             {presets.map((preset) => (
               <ColorSwatch
                 key={preset}
@@ -104,4 +97,4 @@ export const ColorPicker = forwardRef<HTMLInputElement, ColorPickerProps>(
     );
   },
 );
-ColorPicker.displayName = "ColorPicker";
+ColorPicker.displayName = 'ColorPicker';

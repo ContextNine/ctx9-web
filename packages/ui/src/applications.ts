@@ -1,8 +1,8 @@
-import { FileStack, KeyRound, MessageSquareQuote } from "lucide-react";
+import { FileStack, KeyRound, MessageSquareQuote } from 'lucide-react';
 
-import type { AppIcon, AppNavigationItem } from "./shell.js";
+import type { AppIcon, AppNavigationItem } from './shell.js';
 
-export type Ctx9ApplicationId = "notenv" | "publisher" | "testimonials";
+export type Ctx9ApplicationId = 'notenv' | 'publisher' | 'testimonials';
 
 export interface Ctx9ApplicationOrigins {
   notenv: string;
@@ -11,10 +11,10 @@ export interface Ctx9ApplicationOrigins {
 }
 
 const applications = [
-  { id: "notenv", label: "Notenv", icon: KeyRound },
-  { id: "publisher", label: "Publisher", icon: FileStack },
-  { id: "testimonials", label: "Testimonials", icon: MessageSquareQuote },
-] as const satisfies readonly (Omit<AppNavigationItem, "href"> & {
+  { id: 'notenv', label: 'Notenv', icon: KeyRound },
+  { id: 'publisher', label: 'Publisher', icon: FileStack },
+  { id: 'testimonials', label: 'Testimonials', icon: MessageSquareQuote },
+] as const satisfies readonly (Omit<AppNavigationItem, 'href'> & {
   id: Ctx9ApplicationId;
   icon: AppIcon;
 })[];
@@ -27,12 +27,9 @@ export function createCtx9Applications<Current extends Ctx9ApplicationId>({
   current: Current;
   origins: Partial<Ctx9ApplicationOrigins> & Record<Current, string>;
 }): readonly AppNavigationItem[] {
-  if (!origins[current])
-    throw new Error("Current application origin is required.");
+  if (!origins[current]) throw new Error('Current application origin is required.');
   return applications.flatMap((application) => {
     const href = origins[application.id];
-    return href
-      ? [{ ...application, href, current: application.id === current }]
-      : [];
+    return href ? [{ ...application, href, current: application.id === current }] : [];
   });
 }

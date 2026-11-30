@@ -1,7 +1,8 @@
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import type { JSX } from "react";
-import { Button } from "./button.js";
-import { cn } from "./cn.js";
+import type { JSX } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+
+import { Button } from './button.js';
+import { cn } from './cn.js';
 
 export function Pagination({
   page,
@@ -17,10 +18,7 @@ export function Pagination({
   const boundedCount = Math.max(1, pageCount);
   const boundedPage = Math.min(Math.max(1, page), boundedCount);
   return (
-    <nav
-      aria-label="Pagination"
-      className={cn("flex items-center justify-end gap-2", className)}
-    >
+    <nav aria-label="Pagination" className={cn('flex items-center justify-end gap-2', className)}>
       <Button
         type="button"
         variant="ghost"

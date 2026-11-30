@@ -23,7 +23,8 @@
     "styles:check": "tsx scripts/check-styles.ts",
     "test": "vitest run",
     "typecheck": "pnpm --recursive typecheck",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm build && pnpm test && pnpm styles:check && pnpm packages:check && pnpm provenance:check && pnpm archives:check && pnpm install:check"
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm build && pnpm test && pnpm styles:check && pnpm packages:check && pnpm snapshot:check && pnpm provenance:check && pnpm archives:check && pnpm install:check",
+    "snapshot:check": "tsx scripts/check-ui-snapshot.ts"
   },
   "devDependencies": {
     "@eslint/js": "9.39.1",
