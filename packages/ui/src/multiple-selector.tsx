@@ -1,21 +1,22 @@
-"use client";
+'use client';
 
-import { Command as CommandPrimitive, useCommandState } from "cmdk";
-import { cva, type VariantProps } from "class-variance-authority";
-import * as React from "react";
-import { forwardRef, useEffect } from "react";
+import type { VariantProps } from 'class-variance-authority';
+import * as React from 'react';
+import { forwardRef, useEffect } from 'react';
+import { cva } from 'class-variance-authority';
+import { Command as CommandPrimitive, useCommandState } from 'cmdk';
 
-import { Badge } from "./badge.js";
-import type { BadgeProps } from "./badge.js";
-import { Command, CommandGroup, CommandItem, CommandList } from "./command.js";
-import { cn } from "./cn.js";
-import { SelectionButton } from "./selection-button.js";
+import type { BadgeProps } from './badge.js';
+import { Badge } from './badge.js';
+import { cn } from './cn.js';
+import { Command, CommandGroup, CommandItem, CommandList } from './command.js';
+import { SelectionButton } from './selection-button.js';
 
 const selectorVariants = cva(
-  "min-h-10 rounded-md border border-input text-sm ring-offset-background focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-0",
+  'min-h-10 rounded-md border border-input text-sm ring-offset-background focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-0',
   {
-    variants: { size: { default: "", singleRow: "h-10" } },
-    defaultVariants: { size: "default" },
+    variants: { size: { default: '', singleRow: 'h-10' } },
+    defaultVariants: { size: 'default' },
   },
 );
 
@@ -36,7 +37,7 @@ type GroupOption = Record<string, MultipleSelectorOption[]>;
 
 export interface MultipleSelectorProps
   extends VariantProps<typeof selectorVariants>,
-    Pick<BadgeProps, "selectionTone"> {
+    Pick<BadgeProps, 'selectionTone'> {
   showClearAllButton?: boolean;
   value?: MultipleSelectorOption[];
   defaultOptions?: MultipleSelectorOption[];
@@ -85,14 +86,14 @@ export interface MultipleSelectorProps
   /** Allow only a single option to be selected. When a new option is selected, it replaces the previous one. */
   singleSelect?: boolean;
   /** Props of `Command` */
-  commandProps?: Omit<
-    React.ComponentPropsWithoutRef<typeof Command>,
-    "className" | "style"
-  > & { className?: never; style?: never };
+  commandProps?: Omit<React.ComponentPropsWithoutRef<typeof Command>, 'className' | 'style'> & {
+    className?: never;
+    style?: never;
+  };
   /** Props of `CommandInput` */
   inputProps?: Omit<
     React.ComponentPropsWithoutRef<typeof CommandPrimitive.Input>,
-    "value" | "placeholder" | "disabled" | "className" | "style"
+    'value' | 'placeholder' | 'disabled' | 'className' | 'style'
   > & { className?: never; style?: never };
   /** hide the clear all button. */
   hideClearAllButton?: boolean;
@@ -121,49 +122,36 @@ function useDebounce<T>(value: T, delay: number): T {
   return debouncedValue;
 }
 
-function transToGroupOption(
-  options: MultipleSelectorOption[],
-  groupBy?: string,
-) {
+function transToGroupOption(options: MultipleSelectorOption[], groupBy?: string) {
   if (options.length === 0) {
     return {};
   }
   if (!groupBy) {
     return {
-      "": options,
+      '': options,
     };
   }
 
   const groupOption: GroupOption = {};
   options.forEach((option) => {
-    const key = (option[groupBy] as string) || "";
+    const key = (option[groupBy] as string) || '';
     (groupOption[key] ??= []).push(option);
   });
   return groupOption;
 }
 
-function removePickedOption(
-  groupOption: GroupOption,
-  picked: MultipleSelectorOption[],
-) {
+function removePickedOption(groupOption: GroupOption, picked: MultipleSelectorOption[]) {
   const cloneOption = JSON.parse(JSON.stringify(groupOption)) as GroupOption;
 
   for (const [key, value] of Object.entries(cloneOption)) {
-    cloneOption[key] = value.filter(
-      (val) => !picked.find((p) => p.value === val.value),
-    );
+    cloneOption[key] = value.filter((val) => !picked.find((p) => p.value === val.value));
   }
   return cloneOption;
 }
 
-function isOptionsExist(
-  groupOption: GroupOption,
-  targetOption: MultipleSelectorOption[],
-) {
+function isOptionsExist(groupOption: GroupOption, targetOption: MultipleSelectorOption[]) {
   for (const [, value] of Object.entries(groupOption)) {
-    if (
-      value.some((option) => targetOption.find((p) => p.value === option.value))
-    ) {
+    if (value.some((option) => targetOption.find((p) => p.value === option.value))) {
       return true;
     }
   }
@@ -176,31 +164,27 @@ function isOptionsExist(
  *
  * @reference: https://github.com/hsuanyi-chou/shadcn-ui-expansions/issues/34#issuecomment-1949561607
  **/
-const CommandEmpty = forwardRef<
-  HTMLDivElement,
-  React.ComponentProps<typeof CommandPrimitive.Empty>
->(({ className, ...props }, forwardedRef) => {
-  const render = useCommandState((state) => state.filtered.count === 0);
+const CommandEmpty = forwardRef<HTMLDivElement, React.ComponentProps<typeof CommandPrimitive.Empty>>(
+  ({ className, ...props }, forwardedRef) => {
+    const render = useCommandState((state) => state.filtered.count === 0);
 
-  if (!render) return null;
+    if (!render) return null;
 
-  return (
-    <div
-      ref={forwardedRef}
-      className={cn("py-6 text-center text-sm", className)}
-      cmdk-empty=""
-      role="presentation"
-      {...props}
-    />
-  );
-});
+    return (
+      <div
+        ref={forwardedRef}
+        className={cn('py-6 text-center text-sm', className)}
+        cmdk-empty=""
+        role="presentation"
+        {...props}
+      />
+    );
+  },
+);
 
-CommandEmpty.displayName = "CommandEmpty";
+CommandEmpty.displayName = 'CommandEmpty';
 
-export const MultipleSelector = React.forwardRef<
-  MultipleSelectorRef,
-  MultipleSelectorProps
->(
+export const MultipleSelector = React.forwardRef<MultipleSelectorRef, MultipleSelectorProps>(
   (
     {
       value,
@@ -238,17 +222,10 @@ export const MultipleSelector = React.forwardRef<
     const [isLoading, setIsLoading] = React.useState(false);
     const dropdownRef = React.useRef<HTMLDivElement>(null);
 
-    const [selected, setSelected] = React.useState<MultipleSelectorOption[]>(
-      value ?? [],
-    );
-    const [options, setOptions] = React.useState<GroupOption>(
-      transToGroupOption(arrayDefaultOptions, groupBy),
-    );
-    const [inputValue, setInputValue] = React.useState("");
-    const debouncedSearchTerm = useDebounce(
-      inputValue,
-      delay === 0 ? 500 : (delay ?? 500),
-    );
+    const [selected, setSelected] = React.useState<MultipleSelectorOption[]>(value ?? []);
+    const [options, setOptions] = React.useState<GroupOption>(transToGroupOption(arrayDefaultOptions, groupBy));
+    const [inputValue, setInputValue] = React.useState('');
+    const debouncedSearchTerm = useDebounce(inputValue, delay === 0 ? 500 : (delay ?? 500));
 
     React.useImperativeHandle(
       ref,
@@ -291,8 +268,8 @@ export const MultipleSelector = React.forwardRef<
       (e: React.KeyboardEvent<HTMLDivElement>) => {
         const input = inputRef.current;
         if (input) {
-          if (e.key === "Delete" || e.key === "Backspace") {
-            if (input.value === "" && selected.length > 0) {
+          if (e.key === 'Delete' || e.key === 'Backspace') {
+            if (input.value === '' && selected.length > 0) {
               const lastSelectOption = selected[selected.length - 1];
               // If last item is fixed, we should not remove it.
               if (lastSelectOption && !lastSelectOption.fixed) {
@@ -301,7 +278,7 @@ export const MultipleSelector = React.forwardRef<
             }
           }
           // Escape dismisses the selector by releasing input focus.
-          if (e.key === "Escape") {
+          if (e.key === 'Escape') {
             input.blur();
           }
         }
@@ -311,16 +288,16 @@ export const MultipleSelector = React.forwardRef<
 
     useEffect(() => {
       if (open) {
-        document.addEventListener("mousedown", handleClickOutside);
-        document.addEventListener("touchend", handleClickOutside);
+        document.addEventListener('mousedown', handleClickOutside);
+        document.addEventListener('touchend', handleClickOutside);
       } else {
-        document.removeEventListener("mousedown", handleClickOutside);
-        document.removeEventListener("touchend", handleClickOutside);
+        document.removeEventListener('mousedown', handleClickOutside);
+        document.removeEventListener('touchend', handleClickOutside);
       }
 
       return () => {
-        document.removeEventListener("mousedown", handleClickOutside);
-        document.removeEventListener("touchend", handleClickOutside);
+        document.removeEventListener('mousedown', handleClickOutside);
+        document.removeEventListener('touchend', handleClickOutside);
       };
     }, [open]);
 
@@ -420,7 +397,7 @@ export const MultipleSelector = React.forwardRef<
               return;
             }
             isUserInteraction.current = true;
-            setInputValue("");
+            setInputValue('');
             const newOptions = [...selected, { value, label: value }];
             setSelected(newOptions);
             onChange?.(newOptions);
@@ -458,10 +435,7 @@ export const MultipleSelector = React.forwardRef<
       return <CommandEmpty>{emptyIndicator}</CommandEmpty>;
     }, [creatable, emptyIndicator, onSearch, options]);
 
-    const selectables = React.useMemo<GroupOption>(
-      () => removePickedOption(options, selected),
-      [options, selected],
-    );
+    const selectables = React.useMemo<GroupOption>(() => removePickedOption(options, selected), [options, selected]);
 
     /** Avoid Creatable Selector freezing or lagging when paste a long string. */
     const commandFilter = React.useCallback(() => {
@@ -495,8 +469,8 @@ export const MultipleSelector = React.forwardRef<
           className={cn(
             selectorVariants({ size }),
             {
-              "px-3 py-2": selected.length !== 0,
-              "cursor-text": !disabled && selected.length !== 0,
+              'px-3 py-2': selected.length !== 0,
+              'cursor-text': !disabled && selected.length !== 0,
             },
             className,
           )}
@@ -521,7 +495,7 @@ export const MultipleSelector = React.forwardRef<
                     hidden={Boolean(disabled) || Boolean(option.fixed)}
                     aria-label={`Remove ${option.label}`}
                     onKeyDown={(e) => {
-                      if (e.key === "Enter") {
+                      if (e.key === 'Enter') {
                         handleUnselect(option);
                       }
                     }}
@@ -557,19 +531,12 @@ export const MultipleSelector = React.forwardRef<
                 if (triggerSearchOnFocus) void onSearch?.(debouncedSearchTerm);
                 inputProps?.onFocus?.(event);
               }}
-              placeholder={
-                hidePlaceholderWhenSelected && selected.length !== 0
-                  ? ""
-                  : placeholder
-              }
-              className={cn(
-                "flex-1 bg-transparent outline-none placeholder:text-muted-foreground",
-                {
-                  "w-full": hidePlaceholderWhenSelected,
-                  "px-3 py-2": selected.length === 0,
-                  "ml-1": selected.length !== 0,
-                },
-              )}
+              placeholder={hidePlaceholderWhenSelected && selected.length !== 0 ? '' : placeholder}
+              className={cn('flex-1 bg-transparent outline-none placeholder:text-muted-foreground', {
+                'w-full': hidePlaceholderWhenSelected,
+                'px-3 py-2': selected.length === 0,
+                'ml-1': selected.length !== 0,
+              })}
             />
             <SelectionButton
               variant="clear"
@@ -610,15 +577,9 @@ export const MultipleSelector = React.forwardRef<
                 <>
                   {EmptyItem()}
                   {CreatableItem()}
-                  {!selectFirstItem && (
-                    <CommandItem value="-" className="hidden" />
-                  )}
+                  {!selectFirstItem && <CommandItem value="-" className="hidden" />}
                   {Object.entries(selectables).map(([key, dropdowns]) => (
-                    <CommandGroup
-                      key={key}
-                      heading={key}
-                      className="h-full overflow-auto"
-                    >
+                    <CommandGroup key={key} heading={key} className="h-full overflow-auto">
                       <>
                         {dropdowns.map((option) => {
                           return (
@@ -636,20 +597,14 @@ export const MultipleSelector = React.forwardRef<
                                   return;
                                 }
                                 isUserInteraction.current = true;
-                                setInputValue("");
+                                setInputValue('');
 
-                                const newOptions = singleSelect
-                                  ? [option]
-                                  : [...selected, option];
+                                const newOptions = singleSelect ? [option] : [...selected, option];
 
                                 setSelected(newOptions);
                                 onChange?.(newOptions);
                               }}
-                              className={cn(
-                                "cursor-pointer",
-                                option.disable &&
-                                  "cursor-default text-muted-foreground",
-                              )}
+                              className={cn('cursor-pointer', option.disable && 'cursor-default text-muted-foreground')}
                             >
                               {option.render ? option.render() : option.label}
                             </CommandItem>
@@ -668,4 +623,4 @@ export const MultipleSelector = React.forwardRef<
   },
 );
 
-MultipleSelector.displayName = "MultipleSelector";
+MultipleSelector.displayName = 'MultipleSelector';

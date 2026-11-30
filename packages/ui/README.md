@@ -2,19 +2,12 @@
 
 Impression-aligned controls and application compositions for internal products, with one light theme and one dark theme. Import `@ctx9/ui/styles.css` exactly once in the application root.
 
-Licensed under Apache-2.0, published on public npm. See `NOTICE`, `THIRD_PARTY_NOTICES.md` and `dist/fonts/licenses/` for bundled third-party attribution. Source and release acceptance are at [ContextNine/ctx9-web](https://github.com/ContextNine/ctx9-web).
+Licensed under Apache-2.0, published on public npm. See `NOTICE`, `THIRD_PARTY_NOTICES.md` and `dist/fonts/licenses/` for bundled third-party attribution. Editable source lives in Impression at `packages/ui`. Public release snapshots and release acceptance are at [ContextNine/ctx9-web](https://github.com/ContextNine/ctx9-web).
 
 ```tsx
-import "@ctx9/ui/styles.css";
-import {
-  ApplicationLayout,
-  AuthShell,
-  Button,
-  DataTable,
-  Input,
-  NavigationProvider,
-  NewChatIcon,
-} from "@ctx9/ui";
+import '@ctx9/ui/styles.css';
+
+import { ApplicationLayout, AuthShell, Button, DataTable, Input, NavigationProvider, NewChatIcon } from '@ctx9/ui';
 ```
 
 The package owns:

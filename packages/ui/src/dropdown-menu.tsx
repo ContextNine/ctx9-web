@@ -1,152 +1,148 @@
-"use client";
+'use client';
 
-import type { VariantProps } from "class-variance-authority";
-import * as React from "react";
-import { cn } from "./cn.js";
-import type { AppIcon } from "./shell.js";
-import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
-import { cva } from "class-variance-authority";
-import { Check, ChevronRight, Circle } from "lucide-react";
+import type { VariantProps } from 'class-variance-authority';
+import * as React from 'react';
+import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
+import { cva } from 'class-variance-authority';
+import { Check, ChevronRight, Circle } from 'lucide-react';
 
-import type { ControlShape } from "./control-shape.js";
-import type { ControlSurface } from "./control-variants.js";
-import type { MenuVariant } from "./menu-variants.js";
-import { controlShapeClassNames } from "./control-shape.js";
-import { menuContentVariants, menuItemVariants } from "./menu-variants.js";
-import {
-  hoverSideTabsStyles,
-  sidebarTextStyles,
-} from "./impression-recipes.js";
+import type { ControlShape } from './control-shape.js';
+import type { ControlSurface } from './control-variants.js';
+import type { MenuVariant } from './menu-variants.js';
+import type { AppIcon } from './shell.js';
+import { cn } from './cn.js';
+import { controlShapeClassNames } from './control-shape.js';
+import { hoverSideTabsStyles, sidebarTextStyles } from './impression-recipes.js';
+import { menuContentVariants, menuItemVariants } from './menu-variants.js';
 
-const dropdownContentLayoutVariants = cva("", {
+const dropdownContentLayoutVariants = cva('', {
   variants: {
     width: {
-      default: "",
-      full: "w-full",
-      fit: "w-fit",
-      narrow: "w-32",
-      menu: "w-40",
-      medium: "w-48",
-      wide: "w-56",
-      panel: "w-64",
-      "200": "w-[200px]",
-      "210": "w-[210px]",
-      "220": "w-[220px]",
-      "230": "w-[230px]",
-      "240": "w-[240px]",
-      "270": "w-[270px]",
-      "280": "w-[280px]",
-      "360": "w-[360px]",
-      responsive230: "w-[calc(100vw-2rem)] max-w-[230px] sm:w-[230px]",
-      responsive360: "w-[calc(100vw-2rem)] max-w-[360px] sm:w-[360px]",
+      default: '',
+      full: 'w-full',
+      fit: 'w-fit',
+      narrow: 'w-32',
+      menu: 'w-40',
+      medium: 'w-48',
+      wide: 'w-56',
+      panel: 'w-64',
+      '200': 'w-[200px]',
+      '210': 'w-[210px]',
+      '220': 'w-[220px]',
+      '230': 'w-[230px]',
+      '240': 'w-[240px]',
+      '270': 'w-[270px]',
+      '280': 'w-[280px]',
+      '360': 'w-[360px]',
+      responsive230: 'w-[calc(100vw-2rem)] max-w-[230px] sm:w-[230px]',
+      responsive360: 'w-[calc(100vw-2rem)] max-w-[360px] sm:w-[360px]',
     },
     height: {
-      default: "",
-      full: "h-full",
+      default: '',
+      full: 'h-full',
     },
     layout: {
-      default: "",
-      column: "flex flex-col",
-      growingColumn: "flex flex-grow flex-col",
+      default: '',
+      column: 'flex flex-col',
+      growingColumn: 'flex flex-grow flex-col',
     },
     spacing: {
-      default: "",
-      none: "p-0",
-      compact: "p-1",
-      comfortable: "p-2",
-      vertical: "p-0 py-4",
+      default: '',
+      none: 'p-0',
+      compact: 'p-1',
+      comfortable: 'p-2',
+      vertical: 'p-0 py-4',
     },
     groupSpacing: {
-      none: "",
-      compact: "space-y-1",
-      comfortable: "space-y-2",
+      none: '',
+      compact: 'space-y-1',
+      comfortable: 'space-y-2',
     },
     layer: {
-      default: "",
-      content: "z-30",
-      editor: "z-[60]",
-      overlay: "z-100",
+      default: '',
+      content: 'z-30',
+      editor: 'z-[60]',
+      overlay: 'z-100',
     },
     overflow: {
-      default: "",
-      visible: "overflow-visible",
+      default: '',
+      visible: 'overflow-visible',
     },
     maxWidth: {
-      default: "",
-      narrow: "max-w-[180px]",
+      default: '',
+      narrow: 'max-w-[180px]',
     },
     tone: {
-      default: "",
-      editor: "bg-white dark:bg-black",
+      default: '',
+      editor: 'bg-white dark:bg-black',
     },
     preset: {
-      default: "",
-      account: "w-max min-w-[320px] max-w-[calc(100vw-1rem)] rounded-lg p-2",
-      appSwitcher: "w-[230px] rounded-lg p-1.5",
+      default: '',
+      account: 'w-max min-w-[320px] max-w-[calc(100vw-1rem)] rounded-lg p-2',
+      appSwitcher: 'w-[230px] rounded-lg p-1.5',
     },
   },
   defaultVariants: {
-    width: "default",
-    height: "default",
-    layout: "default",
-    spacing: "default",
-    groupSpacing: "none",
-    layer: "default",
-    overflow: "default",
-    maxWidth: "default",
-    tone: "default",
-    preset: "default",
+    width: 'default',
+    height: 'default',
+    layout: 'default',
+    spacing: 'default',
+    groupSpacing: 'none',
+    layer: 'default',
+    overflow: 'default',
+    maxWidth: 'default',
+    tone: 'default',
+    preset: 'default',
   },
 });
 
-const dropdownItemLayoutVariants = cva("", {
+const dropdownItemLayoutVariants = cva('', {
   variants: {
     layout: {
-      default: "",
-      between: "flex items-center justify-between gap-3",
+      default: '',
+      between: 'flex items-center justify-between gap-3',
     },
     gap: {
-      none: "",
-      standard: "gap-2",
+      none: '',
+      standard: 'gap-2',
     },
     spacing: {
-      default: "",
-      comfortable: "px-3 py-2",
+      default: '',
+      comfortable: 'px-3 py-2',
     },
     cursor: {
-      default: "",
-      pointer: "cursor-pointer",
+      default: '',
+      pointer: 'cursor-pointer',
     },
     preset: {
-      default: "",
-      accountAction:
-        "flex min-h-9 cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm",
-      tenant: "min-h-12 cursor-pointer gap-3 rounded-md px-3 py-1",
-      application: "min-h-9 cursor-pointer gap-2 rounded-md px-2 text-sm",
+      default: '',
+      accountAction: 'flex min-h-9 cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm',
+      tenant: 'min-h-12 cursor-pointer gap-3 rounded-md px-3 py-1',
+      application: 'min-h-9 cursor-pointer gap-2 rounded-md px-2 text-sm',
     },
   },
   defaultVariants: {
-    layout: "default",
-    gap: "none",
-    spacing: "default",
-    cursor: "default",
-    preset: "default",
+    layout: 'default',
+    gap: 'none',
+    spacing: 'default',
+    cursor: 'default',
+    preset: 'default',
   },
 });
 
-const dropdownCheckboxItemVariants = cva("", {
+const dropdownCheckboxItemVariants = cva('', {
   variants: {
     size: {
-      default: "",
-      compact: "h-8 py-1 pl-7",
-      touch: "min-h-[44px] py-0 pl-7 pr-2",
+      default: '',
+      compact: 'h-8 py-1 pl-7',
+      touch: 'min-h-[44px] py-0 pl-7 pr-2',
     },
     transform: {
-      default: "",
-      capitalize: "capitalize",
+      default: '',
+      capitalize: 'capitalize',
     },
   },
-  defaultVariants: { size: "default", transform: "default" },
+  defaultVariants: { size: 'default', transform: 'default' },
 });
 
 interface DropdownMenuStyleContextValue {
@@ -154,24 +150,17 @@ interface DropdownMenuStyleContextValue {
   variant: MenuVariant;
 }
 
-const DropdownMenuStyleContext =
-  React.createContext<DropdownMenuStyleContextValue>({
-    surface: "app",
-    variant: "standard",
-  });
+const DropdownMenuStyleContext = React.createContext<DropdownMenuStyleContextValue>({
+  surface: 'app',
+  variant: 'standard',
+});
 
-type DropdownMenuProps = React.ComponentPropsWithoutRef<
-  typeof DropdownMenuPrimitive.Root
-> & {
+type DropdownMenuProps = React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Root> & {
   surface?: ControlSurface;
   variant?: MenuVariant;
 };
 
-const DropdownMenu = ({
-  surface = "app",
-  variant = "standard",
-  ...props
-}: DropdownMenuProps) => (
+const DropdownMenu = ({ surface = 'app', variant = 'standard', ...props }: DropdownMenuProps) => (
   <DropdownMenuStyleContext.Provider value={{ surface, variant }}>
     <DropdownMenuPrimitive.Root {...props} />
   </DropdownMenuStyleContext.Provider>
@@ -180,29 +169,25 @@ const DropdownMenu = ({
 const DropdownMenuTrigger = React.forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Trigger> & {
-    preset?: "default" | "workspace";
-    sidebar?: "expanded" | "collapsed" | "sheet";
+    preset?: 'default' | 'workspace';
+    sidebar?: 'expanded' | 'collapsed' | 'sheet';
   }
->(({ className, preset = "default", sidebar = "collapsed", ...props }, ref) => {
+>(({ className, preset = 'default', sidebar = 'collapsed', ...props }, ref) => {
   const triggerClassName =
-    preset === "workspace"
+    preset === 'workspace'
       ? cn(
-          "flex items-center transition-[margin] duration-150 ease-in-out",
+          'flex items-center transition-[margin] duration-150 ease-in-out',
           hoverSideTabsStyles,
           sidebarTextStyles,
-          sidebar === "collapsed"
-            ? "mx-auto h-14 justify-center"
-            : "h-14 w-full justify-between gap-3 px-2",
-          "rounded-md",
+          sidebar === 'collapsed' ? 'mx-auto h-14 justify-center' : 'h-14 w-full justify-between gap-3 px-2',
+          'rounded-md',
           className,
         )
       : className;
   return (
     <DropdownMenuPrimitive.Trigger
       ref={ref}
-      {...(triggerClassName === undefined
-        ? {}
-        : { className: triggerClassName })}
+      {...(triggerClassName === undefined ? {} : { className: triggerClassName })}
       {...props}
     />
   );
@@ -226,8 +211,8 @@ const DropdownMenuSubTrigger = React.forwardRef<
   <DropdownMenuPrimitive.SubTrigger
     ref={ref}
     className={cn(
-      "flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none data-[state=open]:bg-accent focus:bg-accent",
-      inset && "pl-8",
+      'flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent data-[state=open]:bg-accent',
+      inset && 'pl-8',
       className,
     )}
     {...props}
@@ -236,8 +221,7 @@ const DropdownMenuSubTrigger = React.forwardRef<
     <ChevronRight className="ml-auto h-4 w-4" />
   </DropdownMenuPrimitive.SubTrigger>
 ));
-DropdownMenuSubTrigger.displayName =
-  DropdownMenuPrimitive.SubTrigger.displayName;
+DropdownMenuSubTrigger.displayName = DropdownMenuPrimitive.SubTrigger.displayName;
 
 const DropdownMenuSubContent = React.forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitive.SubContent>,
@@ -246,14 +230,13 @@ const DropdownMenuSubContent = React.forwardRef<
   <DropdownMenuPrimitive.SubContent
     ref={ref}
     className={cn(
-      "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+      'z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
       className,
     )}
     {...props}
   />
 ));
-DropdownMenuSubContent.displayName =
-  DropdownMenuPrimitive.SubContent.displayName;
+DropdownMenuSubContent.displayName = DropdownMenuPrimitive.SubContent.displayName;
 
 const DropdownMenuContent = React.forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitive.Content>,
@@ -267,7 +250,7 @@ const DropdownMenuContent = React.forwardRef<
     {
       className,
       sideOffset = 4,
-      align = "start",
+      align = 'start',
       groupSpacing,
       height,
       layer,
@@ -292,7 +275,7 @@ const DropdownMenuContent = React.forwardRef<
           align={align}
           sideOffset={sideOffset}
           className={cn(
-            "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-2xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+            'z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-2xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
             menuContentVariants({ variant: variant ?? style.variant }),
             dropdownContentLayoutVariants({
               groupSpacing,
@@ -322,7 +305,7 @@ const DropdownMenuItem = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item> & {
     inset?: boolean;
     shape?: ControlShape;
-    tone?: "default" | "destructive";
+    tone?: 'default' | 'destructive';
     variant?: MenuVariant;
     /** Leading 16px icon. Not available with `asChild`; put the icon in the child instead. */
     icon?: AppIcon;
@@ -340,7 +323,7 @@ const DropdownMenuItem = React.forwardRef<
       preset,
       shape,
       spacing,
-      tone = "default",
+      tone = 'default',
       variant,
       ...props
     },
@@ -354,12 +337,12 @@ const DropdownMenuItem = React.forwardRef<
         data-tone={tone}
         data-variant={tone}
         className={cn(
-          "relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-50 focus:bg-accent focus:text-accent-foreground",
-          tone === "destructive" && "text-destructive focus:text-destructive",
-          inset && "pl-8",
+          'relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
+          tone === 'destructive' && 'text-destructive focus:text-destructive',
+          inset && 'pl-8',
           menuItemVariants({ variant: variant ?? style.variant }),
           dropdownItemLayoutVariants({ cursor, gap, layout, preset, spacing }),
-          Icon && "gap-2",
+          Icon && 'gap-2',
           shape && controlShapeClassNames[shape],
           className,
         )}
@@ -367,10 +350,7 @@ const DropdownMenuItem = React.forwardRef<
       >
         {Icon && !props.asChild ? (
           <>
-            <Icon
-              aria-hidden="true"
-              className="size-4 shrink-0 text-muted-foreground"
-            />
+            <Icon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
             {children}
           </>
         ) : (
@@ -387,45 +367,26 @@ const DropdownMenuCheckboxItem = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.CheckboxItem> & {
     isRadio?: boolean;
   } & VariantProps<typeof dropdownCheckboxItemVariants>
->(
-  (
-    {
+>(({ className, children, checked, isRadio = false, size, transform, ...props }, ref) => (
+  <DropdownMenuPrimitive.CheckboxItem
+    ref={ref}
+    className={cn(
+      'relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors hover:cursor-pointer focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
+      dropdownCheckboxItemVariants({ size, transform }),
       className,
-      children,
-      checked,
-      isRadio = false,
-      size,
-      transform,
-      ...props
-    },
-    ref,
-  ) => (
-    <DropdownMenuPrimitive.CheckboxItem
-      ref={ref}
-      className={cn(
-        "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-50 hover:cursor-pointer focus:bg-accent focus:text-accent-foreground",
-        dropdownCheckboxItemVariants({ size, transform }),
-        className,
-      )}
-      {...(checked === undefined ? {} : { checked })}
-      {...props}
-    >
-      <span
-        className={cn(
-          "absolute left-2 flex h-4 w-4 items-center justify-center",
-          (isRadio || checked) && "border",
-        )}
-      >
-        <DropdownMenuPrimitive.ItemIndicator>
-          <Check className="h-4 w-4" />
-        </DropdownMenuPrimitive.ItemIndicator>
-      </span>
-      {children}
-    </DropdownMenuPrimitive.CheckboxItem>
-  ),
-);
-DropdownMenuCheckboxItem.displayName =
-  DropdownMenuPrimitive.CheckboxItem.displayName;
+    )}
+    {...(checked === undefined ? {} : { checked })}
+    {...props}
+  >
+    <span className={cn('absolute left-2 flex h-4 w-4 items-center justify-center', (isRadio || checked) && 'border')}>
+      <DropdownMenuPrimitive.ItemIndicator>
+        <Check className="h-4 w-4" />
+      </DropdownMenuPrimitive.ItemIndicator>
+    </span>
+    {children}
+  </DropdownMenuPrimitive.CheckboxItem>
+));
+DropdownMenuCheckboxItem.displayName = DropdownMenuPrimitive.CheckboxItem.displayName;
 
 const DropdownMenuRadioItem = React.forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitive.RadioItem>,
@@ -434,7 +395,7 @@ const DropdownMenuRadioItem = React.forwardRef<
   <DropdownMenuPrimitive.RadioItem
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-50 focus:bg-accent focus:text-accent-foreground",
+      'relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
       className,
     )}
     {...props}
@@ -459,9 +420,9 @@ const DropdownMenuLabel = React.forwardRef<
   <DropdownMenuPrimitive.Label
     ref={ref}
     className={cn(
-      "px-2 py-1.5 text-sm font-semibold",
-      inset && "pl-8",
-      truncate && "max-w-[190px] truncate",
+      'px-2 py-1.5 text-sm font-semibold',
+      inset && 'pl-8',
+      truncate && 'max-w-[190px] truncate',
       className,
     )}
     {...props}
@@ -473,26 +434,14 @@ const DropdownMenuSeparator = React.forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitive.Separator>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Separator>
 >(({ className, ...props }, ref) => (
-  <DropdownMenuPrimitive.Separator
-    ref={ref}
-    className={cn("-mx-1 my-1 h-px bg-muted", className)}
-    {...props}
-  />
+  <DropdownMenuPrimitive.Separator ref={ref} className={cn('-mx-1 my-1 h-px bg-muted', className)} {...props} />
 ));
 DropdownMenuSeparator.displayName = DropdownMenuPrimitive.Separator.displayName;
 
-const DropdownMenuShortcut = ({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLSpanElement>) => {
-  return (
-    <span
-      className={cn("ml-auto text-xs tracking-widest opacity-60", className)}
-      {...props}
-    />
-  );
+const DropdownMenuShortcut = ({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) => {
+  return <span className={cn('ml-auto text-xs tracking-widest opacity-60', className)} {...props} />;
 };
-DropdownMenuShortcut.displayName = "DropdownMenuShortcut";
+DropdownMenuShortcut.displayName = 'DropdownMenuShortcut';
 
 export {
   DropdownMenu,

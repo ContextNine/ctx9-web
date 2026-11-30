@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { cn } from "./cn.js";
+import { cn } from './cn.js';
 
 export interface AssistantChoiceOptionProps {
   content: string;
@@ -30,9 +30,7 @@ export function AssistantChoiceOption({
           <div className="flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full border-2 border-primary">
             <div className="h-2 w-2 rounded-full bg-primary" />
           </div>
-          <p className="text-sm text-neutral-800 dark:text-neutral-200">
-            {userInputFromHistory}
-          </p>
+          <p className="text-sm text-neutral-800 dark:text-neutral-200">{userInputFromHistory}</p>
         </div>
       </div>
     );
@@ -47,30 +45,26 @@ export function AssistantChoiceOption({
       onClick={() => onChange?.(content)}
       data-testid="aui-choice-option"
       data-choice-value={content}
-      data-locked={disabled ? "true" : "false"}
+      data-locked={disabled ? 'true' : 'false'}
       className={cn(
-        "my-0 w-full rounded-lg border p-3 text-left transition-all",
-        disabled && "cursor-not-allowed opacity-60",
+        'my-0 w-full rounded-lg border p-3 text-left transition-all',
+        disabled && 'cursor-not-allowed opacity-60',
         isSelected
-          ? "border-primary bg-primary/10 dark:bg-primary/20"
-          : "border-neutral-200 bg-white hover:border-primary/50 hover:bg-neutral-50 dark:border-mono-800 dark:bg-mono-900 dark:hover:border-primary/50 dark:hover:bg-mono-800",
+          ? 'border-primary bg-primary/10 dark:bg-primary/20'
+          : 'border-neutral-200 bg-white hover:border-primary/50 hover:bg-neutral-50 dark:border-mono-800 dark:bg-mono-900 dark:hover:border-primary/50 dark:hover:bg-mono-800',
       )}
       id="choice-editable"
     >
       <div className="flex items-center gap-2">
         <div
           className={cn(
-            "flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full border-2 transition-colors",
-            isSelected
-              ? "border-primary"
-              : "border-neutral-400 dark:border-neutral-600",
+            'flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full border-2 transition-colors',
+            isSelected ? 'border-primary' : 'border-neutral-400 dark:border-neutral-600',
           )}
         >
           {isSelected && <div className="h-2 w-2 rounded-full bg-primary" />}
         </div>
-        <p className="text-sm text-neutral-800 dark:text-neutral-200">
-          {content}
-        </p>
+        <p className="text-sm text-neutral-800 dark:text-neutral-200">{content}</p>
       </div>
     </button>
   );

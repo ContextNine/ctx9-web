@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode } from 'react';
 
 export interface AssistantQuestionFieldProps {
   content: string;
@@ -6,11 +6,7 @@ export interface AssistantQuestionFieldProps {
   editor?: ReactNode;
 }
 
-export function AssistantQuestionField({
-  content,
-  userInputFromHistory,
-  editor,
-}: AssistantQuestionFieldProps) {
+export function AssistantQuestionField({ content, userInputFromHistory, editor }: AssistantQuestionFieldProps) {
   const normalizedContent = content.trim();
   const shouldRenderPrompt = normalizedContent.length > 0;
 
@@ -22,15 +18,11 @@ export function AssistantQuestionField({
       >
         {shouldRenderPrompt ? (
           <div className="mb-3">
-            <p className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
-              {normalizedContent}
-            </p>
+            <p className="text-sm font-medium text-neutral-700 dark:text-neutral-300">{normalizedContent}</p>
           </div>
         ) : null}
         <div className="rounded-md border border-neutral-300 bg-neutral-100 p-3 dark:border-mono-700 dark:bg-mono-800">
-          <p className="whitespace-pre-wrap text-sm text-neutral-800 dark:text-neutral-200">
-            {userInputFromHistory}
-          </p>
+          <p className="whitespace-pre-wrap text-sm text-neutral-800 dark:text-neutral-200">{userInputFromHistory}</p>
         </div>
       </div>
     );
@@ -43,9 +35,7 @@ export function AssistantQuestionField({
     >
       {shouldRenderPrompt ? (
         <div className="mb-3">
-          <p className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
-            {normalizedContent}
-          </p>
+          <p className="text-sm font-medium text-neutral-700 dark:text-neutral-300">{normalizedContent}</p>
         </div>
       ) : null}
       {editor}

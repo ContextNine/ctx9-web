@@ -1,26 +1,26 @@
-import { ArrowLeft, RotateCw, TriangleAlert } from "lucide-react";
-import * as React from "react";
+import * as React from 'react';
+import { ArrowLeft, RotateCw, TriangleAlert } from 'lucide-react';
 
-import { Button } from "./button.js";
-import { cn } from "./cn.js";
-import type { ErrorDescriptor } from "./error.js";
-import type { AppIcon } from "./shell.js";
+import type { ErrorDescriptor } from './error.js';
+import type { AppIcon } from './shell.js';
+import { Button } from './button.js';
+import { cn } from './cn.js';
 
 export function StatusText({
-  tone = "neutral",
+  tone = 'neutral',
   className,
   ...props
 }: React.HTMLAttributes<HTMLSpanElement> & {
-  tone?: "neutral" | "success" | "warning" | "danger";
+  tone?: 'neutral' | 'success' | 'warning' | 'danger';
 }): React.JSX.Element {
   return (
     <span
       className={cn(
-        "text-sm",
-        tone === "neutral" && "text-muted-foreground",
-        tone === "success" && "text-success",
-        tone === "warning" && "text-warning",
-        tone === "danger" && "text-danger",
+        'text-sm',
+        tone === 'neutral' && 'text-muted-foreground',
+        tone === 'success' && 'text-success',
+        tone === 'warning' && 'text-warning',
+        tone === 'danger' && 'text-danger',
         className,
       )}
       {...props}
@@ -30,13 +30,13 @@ export function StatusText({
 
 /** A status line. `action` holds its one recovery control, right-aligned on the same row. */
 export function InlineStatus({
-  tone = "neutral",
+  tone = 'neutral',
   className,
   action,
   children,
   ...props
 }: React.HTMLAttributes<HTMLDivElement> & {
-  tone?: "neutral" | "success" | "warning" | "danger";
+  tone?: 'neutral' | 'success' | 'warning' | 'danger';
   action?: React.ReactNode;
 }): React.JSX.Element {
   return (
@@ -44,12 +44,12 @@ export function InlineStatus({
       role="status"
       aria-live="polite"
       className={cn(
-        "border-l-2 border-focus pl-3 text-sm",
-        tone === "neutral" && "text-mono-700 dark:text-mono-300",
-        action && "flex flex-wrap items-center justify-between gap-x-4 gap-y-2",
-        tone === "success" && "border-success text-success",
-        tone === "warning" && "border-warning text-warning",
-        tone === "danger" && "border-danger text-danger",
+        'border-l-2 border-focus pl-3 text-sm',
+        tone === 'neutral' && 'text-mono-700 dark:text-mono-300',
+        action && 'flex flex-wrap items-center justify-between gap-x-4 gap-y-2',
+        tone === 'success' && 'border-success text-success',
+        tone === 'warning' && 'border-warning text-warning',
+        tone === 'danger' && 'border-danger text-danger',
         className,
       )}
       {...props}
@@ -65,10 +65,10 @@ interface StatePageProps {
   message: string;
   reference?: string;
   actions?: React.ReactNode;
-  tone?: "neutral" | "danger" | "warning";
+  tone?: 'neutral' | 'danger' | 'warning';
   icon?: AppIcon;
   /** Use h2 inside a page that already has its own h1. */
-  headingLevel?: "h1" | "h2";
+  headingLevel?: 'h1' | 'h2';
   className?: string;
 }
 
@@ -78,26 +78,21 @@ function StatePage({
   message,
   reference,
   actions,
-  tone = "neutral",
+  tone = 'neutral',
   icon: Icon,
-  headingLevel: Heading = "h1",
+  headingLevel: Heading = 'h1',
   className,
 }: StatePageProps): React.JSX.Element {
   return (
-    <section
-      className={cn(
-        "mx-auto grid w-full max-w-md justify-items-center gap-4 py-16 text-center",
-        className,
-      )}
-    >
+    <section className={cn('mx-auto grid w-full max-w-md justify-items-center gap-4 py-16 text-center', className)}>
       {Icon && (
         <Icon
           aria-hidden="true"
           className={cn(
-            "size-6",
-            tone === "neutral" && "text-muted-foreground",
-            tone === "warning" && "text-warning",
-            tone === "danger" && "text-danger",
+            'size-6',
+            tone === 'neutral' && 'text-muted-foreground',
+            tone === 'warning' && 'text-warning',
+            tone === 'danger' && 'text-danger',
           )}
         />
       )}
@@ -105,14 +100,8 @@ function StatePage({
         <Heading className="text-lg font-medium">{title}</Heading>
         <p className="text-sm text-muted-foreground">{message}</p>
       </header>
-      {actions && (
-        <div className="flex flex-wrap justify-center gap-2">{actions}</div>
-      )}
-      {reference && (
-        <p className="font-mono text-xs text-muted-foreground">
-          Reference: {reference}
-        </p>
-      )}
+      {actions && <div className="flex flex-wrap justify-center gap-2">{actions}</div>}
+      {reference && <p className="font-mono text-xs text-muted-foreground">Reference: {reference}</p>}
     </section>
   );
 }
@@ -149,13 +138,7 @@ export function ErrorPage({
             </Button>
           )}
           {error.retry && (
-            <Button
-              type="button"
-              variant="primary"
-              effect="funkyStable"
-              icon={RotateCw}
-              onClick={error.retry.action}
-            >
+            <Button type="button" variant="primary" effect="funkyStable" icon={RotateCw} onClick={error.retry.action}>
               {error.retry.label}
             </Button>
           )}
@@ -165,17 +148,11 @@ export function ErrorPage({
   );
 }
 
-export function EmptyState(
-  props: Omit<StatePageProps, "tone">,
-): React.JSX.Element {
+export function EmptyState(props: Omit<StatePageProps, 'tone'>): React.JSX.Element {
   return <StatePage {...props} tone="neutral" />;
 }
 
-export function LoadingState({
-  label = "Loading…",
-}: {
-  label?: string;
-}): React.JSX.Element {
+export function LoadingState({ label = 'Loading…' }: { label?: string }): React.JSX.Element {
   return (
     <div role="status" className="text-sm text-muted-foreground">
       {label}
@@ -183,14 +160,10 @@ export function LoadingState({
   );
 }
 
-export function AccessDeniedState(
-  props: Omit<StatePageProps, "tone">,
-): React.JSX.Element {
+export function AccessDeniedState(props: Omit<StatePageProps, 'tone'>): React.JSX.Element {
   return <StatePage {...props} tone="danger" />;
 }
 
-export function UnavailableState(
-  props: Omit<StatePageProps, "tone">,
-): React.JSX.Element {
+export function UnavailableState(props: Omit<StatePageProps, 'tone'>): React.JSX.Element {
   return <StatePage {...props} tone="warning" />;
 }

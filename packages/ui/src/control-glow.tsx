@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import * as React from "react";
-import { motion, useMotionTemplate, useMotionValue } from "framer-motion";
+import * as React from 'react';
+import { motion, useMotionTemplate, useMotionValue } from 'framer-motion';
 
 export function ControlGlow({
   children,
@@ -28,7 +28,7 @@ export function ControlGlow({
       style={{
         background: useMotionTemplate`
           radial-gradient(
-            ${visible && !disabled ? "100px" : "0px"} circle at ${mouseX}px ${mouseY}px,
+            ${visible && !disabled ? '100px' : '0px'} circle at ${mouseX}px ${mouseY}px,
             var(--colors-brandPrimary),
             transparent 80%
           )

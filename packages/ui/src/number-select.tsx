@@ -1,10 +1,12 @@
-"use client";
-import * as React from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { cn } from "./cn.js";
-import { Input } from "./input.js";
-import { Button } from "./button.js";
-import { sidebarTextStyles } from "./impression-recipes.js";
+'use client';
+
+import * as React from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+
+import { Button } from './button.js';
+import { cn } from './cn.js';
+import { sidebarTextStyles } from './impression-recipes.js';
+import { Input } from './input.js';
 
 export interface NumberSelectProps {
   value: number;
@@ -14,11 +16,11 @@ export interface NumberSelectProps {
   className?: never;
   style?: never;
   disabled?: boolean;
-  width?: "auto" | "fit";
+  width?: 'auto' | 'fit';
 }
 
 const NumberSelect = React.forwardRef<HTMLDivElement, NumberSelectProps>(
-  ({ value, onChange, min, max, disabled = false, width = "auto" }, ref) => {
+  ({ value, onChange, min, max, disabled = false, width = 'auto' }, ref) => {
     const [inputValue, setInputValue] = React.useState(value.toString());
     const [isDragging, setIsDragging] = React.useState(false);
     const [startX, setStartX] = React.useState(0);
@@ -47,11 +49,11 @@ const NumberSelect = React.forwardRef<HTMLDivElement, NumberSelectProps>(
     };
 
     const handleKeyDown = (e: React.KeyboardEvent) => {
-      if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
         e.preventDefault();
         const newValue = Math.max(min, value - 1);
         onChange(newValue);
-      } else if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+      } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
         e.preventDefault();
         const newValue = Math.min(max, value + 1);
         onChange(newValue);
@@ -147,16 +149,16 @@ const NumberSelect = React.forwardRef<HTMLDivElement, NumberSelectProps>(
           setIsDragging(false);
         };
 
-        document.addEventListener("mousemove", handleGlobalMouseMove);
-        document.addEventListener("mouseup", handleGlobalMouseUp);
-        document.addEventListener("touchmove", handleGlobalTouchMove);
-        document.addEventListener("touchend", handleGlobalTouchEnd);
+        document.addEventListener('mousemove', handleGlobalMouseMove);
+        document.addEventListener('mouseup', handleGlobalMouseUp);
+        document.addEventListener('touchmove', handleGlobalTouchMove);
+        document.addEventListener('touchend', handleGlobalTouchEnd);
 
         return () => {
-          document.removeEventListener("mousemove", handleGlobalMouseMove);
-          document.removeEventListener("mouseup", handleGlobalMouseUp);
-          document.removeEventListener("touchmove", handleGlobalTouchMove);
-          document.removeEventListener("touchend", handleGlobalTouchEnd);
+          document.removeEventListener('mousemove', handleGlobalMouseMove);
+          document.removeEventListener('mouseup', handleGlobalMouseUp);
+          document.removeEventListener('touchmove', handleGlobalTouchMove);
+          document.removeEventListener('touchend', handleGlobalTouchEnd);
         };
       }
     }, [isDragging, startX, startValue, value, onChange, min, max]);
@@ -167,7 +169,7 @@ const NumberSelect = React.forwardRef<HTMLDivElement, NumberSelectProps>(
     return (
       <div
         ref={ref}
-        className={cn("relative flex items-center", width === "fit" && "w-fit")}
+        className={cn('relative flex items-center', width === 'fit' && 'w-fit')}
         onMouseDown={handleMouseDown}
         onTouchStart={handleTouchStart}
         onMouseMove={handleMouseMove}
@@ -184,12 +186,12 @@ const NumberSelect = React.forwardRef<HTMLDivElement, NumberSelectProps>(
             onClick={handlePrevious}
             disabled={disabled || value <= min}
           >
-            <ChevronLeft className={cn("h-4 w-4", sidebarTextStyles)} />
+            <ChevronLeft className={cn('h-4 w-4', sidebarTextStyles)} />
           </Button>
           <span
             className={cn(
-              "text-sm text-mono-300 dark:text-mono-700 mx-1 min-w-[1rem] text-center",
-              prevValue === null && "invisible",
+              'mx-1 min-w-[1rem] text-center text-sm text-mono-300 dark:text-mono-700',
+              prevValue === null && 'invisible',
             )}
           >
             {prevValue}
@@ -209,7 +211,7 @@ const NumberSelect = React.forwardRef<HTMLDivElement, NumberSelectProps>(
             disabled={disabled}
             variant="number"
             size="sm"
-            interaction={isDragging ? "dragging" : "default"}
+            interaction={isDragging ? 'dragging' : 'default'}
           />
         </div>
 
@@ -217,8 +219,8 @@ const NumberSelect = React.forwardRef<HTMLDivElement, NumberSelectProps>(
         <div className="flex items-center">
           <span
             className={cn(
-              "text-sm text-mono-300 dark:text-mono-700 mx-1 min-w-[1rem] text-center",
-              nextValue === null && "invisible",
+              'mx-1 min-w-[1rem] text-center text-sm text-mono-300 dark:text-mono-700',
+              nextValue === null && 'invisible',
             )}
           >
             {nextValue}
@@ -230,7 +232,7 @@ const NumberSelect = React.forwardRef<HTMLDivElement, NumberSelectProps>(
             onClick={handleNext}
             disabled={disabled || value >= max}
           >
-            <ChevronRight className={cn("h-4 w-4", sidebarTextStyles)} />
+            <ChevronRight className={cn('h-4 w-4', sidebarTextStyles)} />
           </Button>
         </div>
       </div>
@@ -238,6 +240,6 @@ const NumberSelect = React.forwardRef<HTMLDivElement, NumberSelectProps>(
   },
 );
 
-NumberSelect.displayName = "NumberSelect";
+NumberSelect.displayName = 'NumberSelect';
 
 export { NumberSelect };

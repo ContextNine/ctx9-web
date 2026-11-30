@@ -1,5 +1,6 @@
-"use client";
+'use client';
 
+import * as React from 'react';
 import {
   ArrowLeftRight,
   Building2,
@@ -12,31 +13,20 @@ import {
   ShieldCheck,
   UserPlus,
   Users,
-} from "lucide-react";
-import * as React from "react";
+} from 'lucide-react';
 
-import { Button } from "./button.js";
-import { Input } from "./input.js";
-import { Label } from "./label.js";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "./select.js";
-import { Dialog, DialogContent, DialogTitle } from "./dialog.js";
-import { FormSection } from "./form.js";
-import { NavigationLink } from "./navigation.js";
+import { Button } from './button.js';
+import { Dialog, DialogContent, DialogTitle } from './dialog.js';
+import { FormSection } from './form.js';
+import { Input } from './input.js';
+import { Label } from './label.js';
+import { NavigationLink } from './navigation.js';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './select.js';
 
-export type TenantAccountSettingsTabId =
-  | "tenant"
-  | "access"
-  | "provisioning"
-  | "account-security";
+export type TenantAccountSettingsTabId = 'tenant' | 'access' | 'provisioning' | 'account-security';
 
-export type TenantRole = "tenant_admin" | "member";
-export type TenantMembershipState = "active" | "suspended" | "revoked";
+export type TenantRole = 'tenant_admin' | 'member';
+export type TenantMembershipState = 'active' | 'suspended' | 'revoked';
 
 export interface TenantAccountSettingsSnapshot {
   user: { name: string; email: string };
@@ -80,10 +70,10 @@ export interface TenantAdministration {
     expiresAt: string;
   }[];
   provisioning: {
-    state: "pending" | "running" | "ready" | "failed";
+    state: 'pending' | 'running' | 'ready' | 'failed';
     steps: {
       componentId: string;
-      state: "pending" | "running" | "ready" | "disabled" | "failed";
+      state: 'pending' | 'running' | 'ready' | 'disabled' | 'failed';
       attemptCount: number;
       lastSafeError: string | null;
     }[];
@@ -93,16 +83,12 @@ export interface TenantAdministration {
 
 export interface TenantAccountSettingsActions {
   selectTenant: (tenantId: string) => Promise<void>;
-  createTenant: (input: {
-    slug: string;
-    displayName: string;
-    idempotencyKey: string;
-  }) => Promise<void>;
+  createTenant: (input: { slug: string; displayName: string; idempotencyKey: string }) => Promise<void>;
   createInvitation: (input: {
     tenantId: string;
     email: string;
     role: TenantRole;
-    deliveryMode: "manual" | "resend";
+    deliveryMode: 'manual' | 'resend';
   }) => Promise<{ acceptUrl?: string }>;
   updateMember: (input: {
     tenantId: string;
@@ -110,10 +96,7 @@ export interface TenantAccountSettingsActions {
     role: TenantRole;
     state: TenantMembershipState;
   }) => Promise<void>;
-  retryProvisioning: (input: {
-    tenantId: string;
-    componentId: string;
-  }) => Promise<void>;
+  retryProvisioning: (input: { tenantId: string; componentId: string }) => Promise<void>;
 }
 
 export interface TenantAccountSettingsDialogProps {
@@ -136,9 +119,9 @@ function TenantTab({
   snapshot,
   actions,
   busy,
-}: Pick<TenantAccountSettingsDialogProps, "snapshot" | "actions" | "busy">) {
-  const [displayName, setDisplayName] = React.useState("");
-  const [slug, setSlug] = React.useState("");
+}: Pick<TenantAccountSettingsDialogProps, 'snapshot' | 'actions' | 'busy'>) {
+  const [displayName, setDisplayName] = React.useState('');
+  const [slug, setSlug] = React.useState('');
   return (
     <div className="grid gap-8">
       <SectionHeading title="Tenant" />
@@ -150,12 +133,8 @@ function TenantTab({
               className="flex items-center justify-between gap-4 border-b border-border py-3 last:border-b-0"
             >
               <div className="min-w-0">
-                <p className="truncate text-sm font-medium">
-                  {tenant.displayName}
-                </p>
-                <p className="truncate text-sm text-muted-foreground">
-                  {tenant.slug}
-                </p>
+                <p className="truncate text-sm font-medium">{tenant.displayName}</p>
+                <p className="truncate text-sm text-muted-foreground">{tenant.slug}</p>
               </div>
               {tenant.id === snapshot.selectedTenantId ? (
                 <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
@@ -178,10 +157,7 @@ function TenantTab({
         </div>
       </FormSection>
       {snapshot?.access.clusterAdministrator ? (
-        <FormSection
-          title="Create tenant"
-          description="The new tenant becomes active after creation."
-        >
+        <FormSection title="Create tenant" description="The new tenant becomes active after creation.">
           <form
             className="grid max-w-xl gap-4"
             onSubmit={(event) => {
@@ -241,12 +217,9 @@ function AccessTab({
   administration,
   actions,
   busy,
-}: Pick<
-  TenantAccountSettingsDialogProps,
-  "administration" | "actions" | "busy"
->) {
-  const [email, setEmail] = React.useState("");
-  const [role, setRole] = React.useState<TenantRole>("member");
+}: Pick<TenantAccountSettingsDialogProps, 'administration' | 'actions' | 'busy'>) {
+  const [email, setEmail] = React.useState('');
+  const [role, setRole] = React.useState<TenantRole>('member');
   const [acceptUrl, setAcceptUrl] = React.useState<string | null>(null);
   if (!administration) return <SectionHeading title="Access" />;
   return (
@@ -262,9 +235,7 @@ function AccessTab({
                 tenantId: administration.tenant.id,
                 email,
                 role,
-                deliveryMode: administration.resendAvailable
-                  ? "resend"
-                  : "manual",
+                deliveryMode: administration.resendAvailable ? 'resend' : 'manual',
               })
               .then((result) => {
                 setAcceptUrl(result.acceptUrl ?? null);
@@ -300,19 +271,13 @@ function AccessTab({
               </SelectContent>
             </Select>
           </div>
-          <Button
-            effect="funkyStable"
-            type="submit"
-            icon={UserPlus}
-            loading={busy === true}
-            loadingLabel="Inviting…"
-          >
+          <Button effect="funkyStable" type="submit" icon={UserPlus} loading={busy === true} loadingLabel="Inviting…">
             Invite
           </Button>
         </form>
         {acceptUrl ? (
           <p className="break-all text-sm text-muted-foreground">
-            Invitation link:{" "}
+            Invitation link:{' '}
             <NavigationLink className="text-link underline" href={acceptUrl}>
               {acceptUrl}
             </NavigationLink>
@@ -320,9 +285,7 @@ function AccessTab({
         ) : null}
       </FormSection>
       <FormSection title="Members">
-        {administration.members.length === 0 && (
-          <p className="text-sm text-muted-foreground">No members yet.</p>
-        )}
+        {administration.members.length === 0 && <p className="text-sm text-muted-foreground">No members yet.</p>}
         <div className="grid gap-1">
           {administration.members.map((member) => (
             <div
@@ -331,9 +294,7 @@ function AccessTab({
             >
               <div className="min-w-0">
                 <p className="truncate text-sm font-medium">{member.name}</p>
-                <p className="truncate text-sm text-muted-foreground">
-                  {member.email}
-                </p>
+                <p className="truncate text-sm text-muted-foreground">{member.email}</p>
               </div>
               <Select
                 value={member.role}
@@ -388,18 +349,13 @@ function ProvisioningTab({
   administration,
   actions,
   busy,
-}: Pick<
-  TenantAccountSettingsDialogProps,
-  "administration" | "actions" | "busy"
->) {
+}: Pick<TenantAccountSettingsDialogProps, 'administration' | 'actions' | 'busy'>) {
   return (
     <div className="grid gap-8">
       <SectionHeading title="Provisioning" />
       <FormSection
         title="Services"
-        {...(administration
-          ? { description: `Provisioning ${administration.provisioning.state}` }
-          : {})}
+        {...(administration ? { description: `Provisioning ${administration.provisioning.state}` } : {})}
       >
         {administration?.provisioning.steps.map((step) => (
           <div
@@ -408,11 +364,9 @@ function ProvisioningTab({
           >
             <div>
               <p className="text-sm font-medium">{step.componentId}</p>
-              <p className="text-sm text-muted-foreground">
-                {step.lastSafeError ?? step.state}
-              </p>
+              <p className="text-sm text-muted-foreground">{step.lastSafeError ?? step.state}</p>
             </div>
-            {step.state === "failed" ? (
+            {step.state === 'failed' ? (
               <Button
                 type="button"
                 variant="secondary"
@@ -435,51 +389,28 @@ function ProvisioningTab({
   );
 }
 
-function AccountSecurityTab({
-  snapshot,
-}: Pick<TenantAccountSettingsDialogProps, "snapshot">) {
+function AccountSecurityTab({ snapshot }: Pick<TenantAccountSettingsDialogProps, 'snapshot'>) {
   return (
     <div className="grid gap-8">
       <SectionHeading title="Account security" />
       <FormSection title="Passkeys">
         {snapshot?.passkeys.map((passkey) => (
-          <div
-            key={passkey.id}
-            className="border-b border-border py-3 last:border-b-0"
-          >
-            <p className="text-sm font-medium">{passkey.name ?? "Passkey"}</p>
-            <p className="text-sm text-muted-foreground">
-              {passkey.backedUp ? "Synced passkey" : "Device passkey"}
-            </p>
+          <div key={passkey.id} className="border-b border-border py-3 last:border-b-0">
+            <p className="text-sm font-medium">{passkey.name ?? 'Passkey'}</p>
+            <p className="text-sm text-muted-foreground">{passkey.backedUp ? 'Synced passkey' : 'Device passkey'}</p>
           </div>
         ))}
         {snapshot?.accountSecurityHref ? (
-          <Button
-            asChild
-            variant="secondary"
-            icon={KeyRound}
-            className="justify-self-start"
-          >
-            <NavigationLink href={snapshot.accountSecurityHref}>
-              Manage passkeys
-            </NavigationLink>
+          <Button asChild variant="secondary" icon={KeyRound} className="justify-self-start">
+            <NavigationLink href={snapshot.accountSecurityHref}>Manage passkeys</NavigationLink>
           </Button>
         ) : null}
       </FormSection>
       <FormSection title="Recovery">
-        <p className="text-sm text-muted-foreground">
-          Use the recovery flow if you lose access to every passkey.
-        </p>
+        <p className="text-sm text-muted-foreground">Use the recovery flow if you lose access to every passkey.</p>
         {snapshot?.recoveryHref ? (
-          <Button
-            asChild
-            variant="secondary"
-            icon={LifeBuoy}
-            className="justify-self-start"
-          >
-            <NavigationLink href={snapshot.recoveryHref}>
-              Account recovery
-            </NavigationLink>
+          <Button asChild variant="secondary" icon={LifeBuoy} className="justify-self-start">
+            <NavigationLink href={snapshot.recoveryHref}>Account recovery</NavigationLink>
           </Button>
         ) : null}
       </FormSection>
@@ -488,46 +419,37 @@ function AccountSecurityTab({
 }
 
 /** Shared tenant administration surface. Products only provide a same-origin data adapter. */
-export function TenantAccountSettingsDialog(
-  props: TenantAccountSettingsDialogProps,
-): React.JSX.Element {
+export function TenantAccountSettingsDialog(props: TenantAccountSettingsDialogProps): React.JSX.Element {
   const returnFocus = React.useRef<HTMLElement | null>(null);
   const membership = props.snapshot?.access.memberships.find(
     (item) => item.tenantId === props.snapshot?.selectedTenantId,
   );
   const tabs = [
-    { id: "tenant" as const, label: "Tenant", icon: Building2 },
-    ...(membership?.role === "tenant_admin"
+    { id: 'tenant' as const, label: 'Tenant', icon: Building2 },
+    ...(membership?.role === 'tenant_admin'
       ? [
-          { id: "access" as const, label: "Access", icon: Users },
-          { id: "provisioning" as const, label: "Provisioning", icon: Server },
+          { id: 'access' as const, label: 'Access', icon: Users },
+          { id: 'provisioning' as const, label: 'Provisioning', icon: Server },
         ]
       : []),
     {
-      id: "account-security" as const,
-      label: "Account security",
+      id: 'account-security' as const,
+      label: 'Account security',
       icon: ShieldCheck,
     },
   ];
   const tabRail = React.useRef<HTMLElement>(null);
-  const selected = tabs.some((tab) => tab.id === props.activeTab)
-    ? props.activeTab
-    : "tenant";
+  const selected = tabs.some((tab) => tab.id === props.activeTab) ? props.activeTab : 'tenant';
   return (
     <Dialog open={props.open} onOpenChange={props.onOpenChange}>
       <DialogContent
         variant="tenantSettings"
         aria-describedby={undefined}
         onOpenAutoFocus={(event) => {
-          returnFocus.current =
-            document.activeElement instanceof HTMLElement
-              ? document.activeElement
-              : null;
+          returnFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
           // Start on the selected tab, not the first one, so only one tab looks active.
           event.preventDefault();
-          tabRail.current
-            ?.querySelector<HTMLElement>('[aria-current="page"]')
-            ?.focus({ preventScroll: true });
+          tabRail.current?.querySelector<HTMLElement>('[aria-current="page"]')?.focus({ preventScroll: true });
         }}
         onCloseAutoFocus={(event) => {
           event.preventDefault();
@@ -535,20 +457,16 @@ export function TenantAccountSettingsDialog(
         }}
       >
         <div className="grid h-full min-h-0 grid-cols-1 sm:grid-cols-[minmax(14rem,28%)_minmax(0,1fr)]">
-          <aside className="border-b border-border bg-sidebar px-3 py-5 sm:border-r sm:border-b-0 sm:px-5 sm:py-20">
+          <aside className="border-b border-border bg-sidebar px-3 py-5 sm:border-b-0 sm:border-r sm:px-5 sm:py-20">
             <DialogTitle variant="tenantSettings">Settings</DialogTitle>
-            <nav
-              ref={tabRail}
-              aria-label="Tenant and account settings"
-              className="mt-4 flex flex-wrap gap-1 sm:grid"
-            >
+            <nav ref={tabRail} aria-label="Tenant and account settings" className="mt-4 flex flex-wrap gap-1 sm:grid">
               {tabs.map((tab) => (
                 <Button
                   key={tab.id}
                   type="button"
                   variant="ghost"
-                  state={tab.id === selected ? "selected" : "default"}
-                  aria-current={tab.id === selected ? "page" : undefined}
+                  state={tab.id === selected ? 'selected' : 'default'}
+                  aria-current={tab.id === selected ? 'page' : undefined}
                   align="start"
                   preset="settingsTab"
                   icon={tab.icon}
@@ -570,11 +488,11 @@ export function TenantAccountSettingsDialog(
                 {props.error}
               </p>
             ) : null}
-            {selected === "tenant" ? (
+            {selected === 'tenant' ? (
               <TenantTab {...props} />
-            ) : selected === "access" ? (
+            ) : selected === 'access' ? (
               <AccessTab {...props} />
-            ) : selected === "provisioning" ? (
+            ) : selected === 'provisioning' ? (
               <ProvisioningTab {...props} />
             ) : (
               <AccountSecurityTab {...props} />
