@@ -1,5 +1,7 @@
 # CTX9 web documentation
 
+- [11.0.0 dependency and identity release](evidence/public-npm-11.0.0-2026-12-08.json)
+
 - [Private security reporting and supported releases](../SECURITY.md)
 - [Style guide](style-guide.md)
 - [Component inventory](component-inventory.md)

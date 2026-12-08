@@ -12,8 +12,12 @@ compiler API. Neither framework migration is part of this security refresh.
 
 The full local check passes, including 26 tests and anonymous isolated archive
 installation, typecheck, render and style-policy checks. The dependency audit
-reports zero known advisories. Protected multi-Node publication, anonymous
-registry read-back and application adoption must pass before release acceptance.
+reports zero known advisories. Protected publication passes on Node 22.16.0, 24.21.0 and 26.11.1 in
+[run 48114284554](https://github.com/ContextNine/ctx9-web/actions/runs/48114284554).
+Anonymous registry archives match the retained CI bytes and SHA-512 metadata.
+Cosign verifies all three provenance signatures against the exact workflow, tag
+and source. See the [receipt](evidence/public-npm-11.0.0-2026-12-08.json).
+Application adoption and production releases remain separate.
 
 ## 10.1.0 Button hover and chat icon
 
