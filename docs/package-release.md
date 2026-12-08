@@ -1,5 +1,13 @@
 # Package release and consumption
 
+## 11.0.1 stable authority SQL mapping
+
+The Platform database-backed integration exposed three new stable-provider OAuth
+client fields. This patch maps discovery ID, machine-client scopes and application
+type to the authority's snake-case columns. Installations must apply their owned
+additive migration before adoption. Package checks and isolated installation pass;
+real database OIDC acceptance remains an application release gate.
+
 ## 11.0.0 dependency refresh
 
 The December 8 candidate updates the supported dependency lines and replaces the

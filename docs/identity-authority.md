@@ -49,3 +49,13 @@ The package's injected callbacks are security-sensitive application code. Packag
 ## Acceptance
 
 Package typechecking, linting, compilation, license provenance and archive checks pass. A clean anonymous npm consumer installs the archive, typechecks and loads the authority alongside UI and relying-party packages after the peer-closure correction. This proves distribution and module loading only. Independent owner enrollment, browser authentication, recovery, tenant isolation and installed broker execution require the Notenv self-host integration journeys before self-hosting is accepted. Managed Platform adapter acceptance is also separate.
+
+## Stable OAuth client columns
+
+The stable provider requires `client_discovery_id` and `application_type` text
+columns and `client_credentials_scopes` JSON in the existing `oauth_client`
+table. Version 11.0.1 maps those fields to the same snake-case SQL convention as
+the rest of the authority. Each installation owns the additive migration before
+starting that package. Existing web clients use application type `web`; absent
+discovery and machine-client scopes remain disabled. The Platform disposable
+database OIDC journey exposed this requirement after the package-only checks.

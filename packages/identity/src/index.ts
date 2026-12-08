@@ -279,6 +279,9 @@ export function createIdentityAuthority(
             modelName: "oauth_client",
             fields: {
               clientId: "client_id",
+              clientDiscoveryId: "client_discovery_id",
+              clientCredentialsScopes: "client_credentials_scopes",
+              applicationType: "application_type",
               clientSecret: "client_secret",
               disabled: "disabled",
               skipConsent: "skip_consent",
