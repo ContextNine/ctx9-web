@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "version": "11.0.1",
+  "source_commit": "76e2a55bcb6faec473180475f1515b2886561026",
+  "publication_run": "https://github.com/ContextNine/ctx9-web/actions/runs/48119317215",
+  "packages": [
+    {
+      "name": "@ctx9/identity",
+      "version": "11.0.1",
+      "sha256": "0e8a9262a0d8c88d43f8252a8bfe48d6c6588b41c67420f43d42d55849078e37",
+      "bytes_match_retained_ci": true,
+      "registry_sha512": "passed",
+      "provenance_source": "matched",
+      "provenance_signature": "verified"
+    },
+    {
+      "name": "@ctx9/ui",
+      "version": "11.0.1",
+      "sha256": "0094071e063cd1ff77740953203217ea562a556f5a165f8b8369c9aba370c5ef",
+      "bytes_match_retained_ci": true,
+      "registry_sha512": "passed",
+      "provenance_source": "matched",
+      "provenance_signature": "verified"
+    },
+    {
+      "name": "@ctx9/web-auth",
+      "version": "11.0.1",
+      "sha256": "f27d145933d8c59fc5bdc72b22f507afa1d3f771762fc5daa3614e95ef583bf1",
+      "bytes_match_retained_ci": true,
+      "registry_sha512": "passed",
+      "provenance_source": "matched",
+      "provenance_signature": "verified"
+    }
+  ]
+}

@@ -424,3 +424,5 @@ Consumer pins and application acceptance remain separate.
 The approved CRM/sidebar refresh replaces Checkbox `brand` and `blackWhite` with the default `neutral` variant. Remove those explicit variant props when upgrading; `dailyGoal` remains. Indeterminate selection renders a minus. Button adds nested sidebar group, child and chevron presets. The 9.1.0 installation-owned navigation and identity handler changes remain included. Release checks and publication evidence must pass before consumer adoption.
 
 9.2.1 completes the approved profile typography with shared Input presets for names and headlines; package dependencies are unchanged.
+
+Public 11.0.1 archive and provenance acceptance is recorded in [the December 8 receipt](evidence/public-npm-11.0.1-2026-12-08.json). It corrects the stable authority’s SQL field names; consumers apply the additive migration in their own repository before release.
