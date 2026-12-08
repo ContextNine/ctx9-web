@@ -41,10 +41,7 @@ export type FormRowVariant = "stacked" | "inline" | "compact";
 export type FormDisclosureVariant = "advanced" | "quiet" | "info" | "compact";
 export type FormDisclosureMotion = "animated" | "instant";
 export type FormExampleActionVariant =
-  | "select"
-  | "insert"
-  | "suggestion"
-  | "clear";
+  "select" | "insert" | "suggestion" | "clear";
 export type FormActionsVariant = "end" | "split" | "full" | "stacked";
 
 interface FormStyleContextValue {

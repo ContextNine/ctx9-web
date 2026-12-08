@@ -138,9 +138,7 @@ export const standardizedComponents = new Set([
 ]);
 
 export type StyleExceptionReason =
-  | "framework-adapter"
-  | "control-composition"
-  | "feature-geometry";
+  "framework-adapter" | "control-composition" | "feature-geometry";
 export interface StyleException {
   file: string;
   component: string;

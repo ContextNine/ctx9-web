@@ -38,15 +38,15 @@ try {
         "@ctx9/ui": `file:./${ui}`,
         "@ctx9/web-auth": `file:./${auth}`,
         "@ctx9/identity": `file:./${identity}`,
-        react: "19.1.0",
-        "react-dom": "19.1.0",
+        react: "19.3.1",
+        "react-dom": "19.3.1",
       },
       devDependencies: {
         typescript: "5.9.3",
-        "@types/react": "19.1.17",
-        "@types/react-dom": "19.1.11",
+        "@types/react": "19.3.3",
+        "@types/react-dom": "19.3.0",
       },
-      overrides: { "motion-dom": "12.23.23", "motion-utils": "12.23.6" },
+      overrides: { "motion-dom": "12.43.0", "motion-utils": "12.39.0" },
     }),
   );
   await writeFile(

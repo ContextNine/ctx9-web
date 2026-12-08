@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronRight } from "lucide-react";
-import * as React from "react";
+import type * as React from "react";
 
 import { NavigationLink } from "./navigation.js";
 import type { AppIcon } from "./shell.js";

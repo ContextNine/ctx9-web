@@ -36,7 +36,7 @@ The existing `https://ctx9.com/auth_method` and `https://ctx9.com/identity_assur
 
 Passkeys require resident credentials and user verification. Identity cookies are Secure, HttpOnly, host-only, SameSite Lax and use a `__Host-` name. Cross-subdomain cookies and browser bearer-token storage remain disabled. Sessions and rate limits use the installation database. OAuth registration is closed, client resources are explicit, secrets/tokens are hashed, authorization codes last 60 seconds and identity tokens last five minutes.
 
-The Better Auth beta core, OAuth and passkey packages are pinned together at `1.7.0-beta.10`. The package also pins their matching core/fetch/call peer closure. An isolated npm consumer exposed a resolver loop that selected the later stable core alongside beta plugins; direct matching dependencies resolve it. Do not replace these pins with consumer overrides or `--legacy-peer-deps`.
+The Better Auth core, OAuth and passkey packages are pinned together at stable `1.7.30`, including their matching core/fetch/call peer closure. Consumers install that released authority directly rather than replacing its pins with overrides or `--legacy-peer-deps`. The December 8 package checks cover compilation, the existing registration/credential-policy tests and a clean anonymous archive installation. Application-owned enrollment, login and recovery journeys remain required before production adoption. The OAuth-state advisory requires Magic Link and social or Generic OAuth sign-in together; this authority configures passkeys, JWT and its OIDC provider, so the package version alone does not establish that exploit path. The update removes the vulnerable dependency closure without suppressing advisories.
 
 ## Consequences and alternatives
 

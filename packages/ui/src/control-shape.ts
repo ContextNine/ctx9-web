@@ -1,11 +1,5 @@
 export type ControlShape =
-  | "default"
-  | "small"
-  | "medium"
-  | "large"
-  | "extraLarge"
-  | "pill"
-  | "square";
+  "default" | "small" | "medium" | "large" | "extraLarge" | "pill" | "square";
 
 export const controlShapeClassNames: Record<ControlShape, string> = {
   default: "",

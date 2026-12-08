@@ -12,6 +12,11 @@ The v8 inventory uses Impression's internal application components and semantic 
 
 ## Shared controls
 
+ChartLegendContent accepts Recharts `position` for legend placement. Use
+`position="top"` for padding below the legend; other positions retain padding
+above it. The deprecated vertical/horizontal alignment inputs are not part of
+the 11.0.0 content contract.
+
 - Standard Button uses an 8px icon/text gap; `gap="none"` is the explicit
   joined-content choice. Account action rows use compact 36px minimum height
   and 16px icons. Sidebar links and breadcrumbs use normal body weight.

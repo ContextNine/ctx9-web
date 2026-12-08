@@ -1,4 +1,4 @@
-import * as React from "react";
+import type * as React from "react";
 
 /** One 36px control row: filters and search at the start, actions at the end. Wraps when narrow. */
 export function Toolbar({

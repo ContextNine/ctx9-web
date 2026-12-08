@@ -38,7 +38,8 @@ const checkboxVariants = cva("", {
 type CheckboxVariant = "neutral" | "dailyGoal";
 
 interface CheckboxProps
-  extends Omit<
+  extends
+    Omit<
       React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root>,
       "className" | "style"
     >,

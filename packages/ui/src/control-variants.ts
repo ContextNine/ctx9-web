@@ -4,13 +4,7 @@ import { titleInputStyles } from "./impression-recipes.js";
 
 export type ControlSurface = "app" | "auth";
 export type AppControlVariant =
-  | "default"
-  | "title"
-  | "bare"
-  | "search"
-  | "tableCell"
-  | "time"
-  | "number";
+  "default" | "title" | "bare" | "search" | "tableCell" | "time" | "number";
 export type AuthControlVariant = "default" | "bare";
 export type ControlEffect = "standard" | "glow";
 

@@ -21,11 +21,7 @@ import { controlVariants } from "./control-variants.js";
 import { menuContentVariants, menuItemVariants } from "./menu-variants.js";
 
 export type AppSelectVariant =
-  | "default"
-  | "compact"
-  | "analytics"
-  | "analyticsSoft"
-  | "bare";
+  "default" | "compact" | "analytics" | "analyticsSoft" | "bare";
 export type AuthSelectVariant = "default" | "bare";
 export type SelectSize = "sm" | "default" | "md" | "lg";
 export type SelectWidth =

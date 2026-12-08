@@ -30,10 +30,7 @@ import { FormSection } from "./form.js";
 import { NavigationLink } from "./navigation.js";
 
 export type TenantAccountSettingsTabId =
-  | "tenant"
-  | "access"
-  | "provisioning"
-  | "account-security";
+  "tenant" | "access" | "provisioning" | "account-security";
 
 export type TenantRole = "tenant_admin" | "member";
 export type TenantMembershipState = "active" | "suspended" | "revoked";

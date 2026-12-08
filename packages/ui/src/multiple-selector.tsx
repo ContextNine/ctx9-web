@@ -35,7 +35,8 @@ export interface MultipleSelectorOption {
 type GroupOption = Record<string, MultipleSelectorOption[]>;
 
 export interface MultipleSelectorProps
-  extends VariantProps<typeof selectorVariants>,
+  extends
+    VariantProps<typeof selectorVariants>,
     Pick<BadgeProps, "selectionTone"> {
   showClearAllButton?: boolean;
   value?: MultipleSelectorOption[];

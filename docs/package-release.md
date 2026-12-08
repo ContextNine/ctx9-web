@@ -1,5 +1,20 @@
 # Package release and consumption
 
+## 11.0.0 dependency refresh
+
+The December 8 candidate updates the supported dependency lines and replaces the
+Better Auth beta with the matched stable 1.7.30 authority and plugins. React and
+React DOM peers now require 19.3.1. ChartLegendContent uses Recharts `position`
+instead of its deprecated `verticalAlign` input. These consumer contract changes
+require a new major SDK version and exact application upgrades. Tailwind stays
+on its current 3.x design-system contract and TypeScript stays on its 5.9
+compiler API. Neither framework migration is part of this security refresh.
+
+The full local check passes, including 26 tests and anonymous isolated archive
+installation, typecheck, render and style-policy checks. The dependency audit
+reports zero known advisories. Protected multi-Node publication, anonymous
+registry read-back and application adoption must pass before release acceptance.
+
 ## 10.1.0 Button hover and chat icon
 
 Every Button variant exposes `group/btn`, including native buttons, `href`

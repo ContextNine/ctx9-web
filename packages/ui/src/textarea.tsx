@@ -59,12 +59,7 @@ export type TextareaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement> &
     grow?: boolean;
     shape?: ControlShape;
     tone?:
-      | "default"
-      | "paper"
-      | "editor"
-      | "editorTitle"
-      | "code"
-      | "codeOverlay";
+      "default" | "paper" | "editor" | "editorTitle" | "code" | "codeOverlay";
     preset?: "default" | "onboarding" | "reply";
     highlighting?: "default" | "overlay";
   };

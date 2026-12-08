@@ -59,8 +59,10 @@ export function Calendar({
   );
 }
 
-export interface TimePickerProps
-  extends Omit<InputProps, "type" | "value" | "onChange" | "size"> {
+export interface TimePickerProps extends Omit<
+  InputProps,
+  "type" | "value" | "onChange" | "size"
+> {
   value?: string;
   onValueChange?: (value: string) => void;
 }

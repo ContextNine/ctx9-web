@@ -26,9 +26,11 @@ function stop(code: number) {
       if (process.platform === "win32") child.kill("SIGTERM");
       else process.kill(-child.pid, "SIGTERM");
     } catch (error) {
-      if (
-        !(error instanceof Error && "code" in error && error.code === "ESRCH")
-      )
+      if (!(
+        error instanceof Error &&
+        "code" in error &&
+        error.code === "ESRCH"
+      ))
         throw error;
     }
   }
