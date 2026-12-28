@@ -29,6 +29,7 @@ import { Button } from "./button.js";
 import { cn } from "./cn.js";
 import { Input } from "./input.js";
 import { NavigationLink } from "./navigation.js";
+import type { AppIcon } from "./shell.js";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -43,6 +44,54 @@ import {
   TableHeader,
   TableRow,
 } from "./table.js";
+
+type HideBelow = "sm" | "md" | "lg" | "xl";
+
+declare module "@tanstack/react-table" {
+  // The type parameters must match the original declaration.
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  interface ColumnMeta<TData extends RowData, TValue> {
+    /** Drops a secondary column on screens narrower than this breakpoint. */
+    hideBelow?: HideBelow;
+  }
+}
+
+const hideBelowStyles: Record<HideBelow, string> = {
+  sm: "hidden sm:table-cell",
+  md: "hidden md:table-cell",
+  lg: "hidden lg:table-cell",
+  xl: "hidden xl:table-cell",
+};
+
+/** The first cell of a row: a title that truncates, with one quiet line beneath it. */
+export function RowTitle({
+  title,
+  detail,
+  icon: Icon,
+}: {
+  title: React.ReactNode;
+  detail?: React.ReactNode;
+  icon?: AppIcon;
+}): React.JSX.Element {
+  return (
+    <span className="flex min-w-0 items-center gap-3">
+      {Icon && (
+        <Icon
+          aria-hidden="true"
+          className="size-4 shrink-0 text-muted-foreground"
+        />
+      )}
+      <span className="grid min-w-0 gap-0.5">
+        <span className="truncate">{title}</span>
+        {detail && (
+          <span className="truncate font-normal text-muted-foreground">
+            {detail}
+          </span>
+        )}
+      </span>
+    </span>
+  );
+}
 
 export type DataTableColumn<TData extends RowData> =
   TableOptions<TData>["columns"][number];
@@ -207,19 +256,25 @@ export function DataTable<TData extends RowData>({
           )}
         </div>
       )}
-      <div className="min-w-0 overflow-x-auto border-y border-border">
+      {/* Rows reach past the content edge so their text aligns with the page. */}
+      <div className="-mx-3 min-w-0 overflow-x-auto border-b border-border">
         <Table className="text-sm">
           {caption && <caption className="sr-only">{caption}</caption>}
-          <TableHeader className="bg-panel">
+          <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
-                {headerGroup.headers.map((header) => {
+                {headerGroup.headers.map((header, index) => {
                   const sorted = header.column.getIsSorted();
+                  const { hideBelow } = header.column.columnDef.meta ?? {};
                   return (
                     <TableHead
                       key={header.id}
                       colSpan={header.colSpan}
-                      className="px-4 text-xs"
+                      className={cn(
+                        "h-9 whitespace-nowrap px-4 text-xs",
+                        index === 0 && "w-full min-w-40 pl-3",
+                        hideBelow && hideBelowStyles[hideBelow],
+                      )}
                     >
                       {header.isPlaceholder ? null : header.column.getCanSort() ? (
                         <Button
@@ -258,7 +313,7 @@ export function DataTable<TData extends RowData>({
                   );
                 })}
                 {navigable && (
-                  <TableHead className="w-10">
+                  <TableHead className="w-8">
                     <span className="sr-only">Open</span>
                   </TableHead>
                 )}
@@ -304,24 +359,29 @@ export function DataTable<TData extends RowData>({
                     onRowNavigate?.(row.original);
                   }}
                 >
-                  {row.getVisibleCells().map((cell, index) => (
-                    <TableCell
-                      key={cell.id}
-                      className={cn(
-                        "px-4 py-2.5",
-                        index === 0
-                          ? "font-medium text-foreground"
-                          : "text-mono-700 dark:text-mono-300",
-                      )}
-                    >
-                      {flexRender(
-                        cell.column.columnDef.cell,
-                        cell.getContext(),
-                      )}
-                    </TableCell>
-                  ))}
+                  {row.getVisibleCells().map((cell, index) => {
+                    const { hideBelow } = cell.column.columnDef.meta ?? {};
+                    return (
+                      <TableCell
+                        key={cell.id}
+                        className={cn(
+                          "h-11 px-4 py-2",
+                          // The title takes the free width and truncates; the rest fit their content.
+                          index === 0
+                            ? "w-full max-w-0 truncate pl-3 font-medium text-foreground"
+                            : "whitespace-nowrap text-mono-700 dark:text-mono-300",
+                          hideBelow && hideBelowStyles[hideBelow],
+                        )}
+                      >
+                        {flexRender(
+                          cell.column.columnDef.cell,
+                          cell.getContext(),
+                        )}
+                      </TableCell>
+                    );
+                  })}
                   {navigable && (
-                    <TableCell className="w-10 pr-4 text-right">
+                    <TableCell className="w-8 pl-0 pr-3 text-right">
                       {rowHref ? (
                         <NavigationLink
                           href={rowHref(row.original)}

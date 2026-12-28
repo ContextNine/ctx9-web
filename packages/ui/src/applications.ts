@@ -1,17 +1,15 @@
-import { FileStack, KeyRound, MessageSquareQuote } from "lucide-react";
+import { FileStack, MessageSquareQuote } from "lucide-react";
 
 import type { AppIcon, AppNavigationItem } from "./shell.js";
 
-export type Ctx9ApplicationId = "notenv" | "publisher" | "testimonials";
+export type Ctx9ApplicationId = "publisher" | "testimonials";
 
 export interface Ctx9ApplicationOrigins {
-  notenv: string;
   publisher: string;
   testimonials: string;
 }
 
 const applications = [
-  { id: "notenv", label: "Notenv", icon: KeyRound },
   { id: "publisher", label: "Publisher", icon: FileStack },
   { id: "testimonials", label: "Testimonials", icon: MessageSquareQuote },
 ] as const satisfies readonly (Omit<AppNavigationItem, "href"> & {

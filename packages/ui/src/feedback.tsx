@@ -28,6 +28,34 @@ export function StatusText({
   );
 }
 
+/**
+ * State in one word: a coloured dot beside plain text. The word carries the meaning, so
+ * colour is never the only signal.
+ */
+export function Status({
+  tone = "neutral",
+  children,
+}: {
+  tone?: "neutral" | "success" | "warning" | "danger";
+  children: React.ReactNode;
+}): React.JSX.Element {
+  return (
+    <span className="inline-flex items-center gap-2 whitespace-nowrap align-middle text-sm font-normal text-mono-700 dark:text-mono-300">
+      <span
+        aria-hidden="true"
+        className={cn(
+          "size-1.5 shrink-0 rounded-full",
+          tone === "neutral" && "bg-mono-400 dark:bg-mono-500",
+          tone === "success" && "bg-success",
+          tone === "warning" && "bg-warning",
+          tone === "danger" && "bg-danger",
+        )}
+      />
+      {children}
+    </span>
+  );
+}
+
 /** A status line. `action` holds its one recovery control, right-aligned on the same row. */
 export function InlineStatus({
   tone = "neutral",

@@ -4,6 +4,7 @@ import {
   Check,
   ChevronDown,
   ChevronLeft,
+  ChevronRight,
   ChevronsUpDown,
   LogOut,
   Menu,
@@ -15,15 +16,6 @@ import {
 import * as React from "react";
 
 import { Button } from "./button.js";
-import { InfoTooltip } from "./tooltip.js";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "./breadcrumb.js";
 import { cn } from "./cn.js";
 import {
   hoverSideTabsStyles,
@@ -51,13 +43,11 @@ export interface AppNavigationItem {
 }
 
 /** Product-local sidebar links always carry an icon so collapsed rails stay legible. */
-export type AppSidebarItem = AppNavigationItem & { icon: AppIcon };
-
-export interface AppBreadcrumbItem {
-  id: string;
-  label: string;
-  href?: string;
-}
+export type AppSidebarItem = AppNavigationItem & {
+  icon: AppIcon;
+  /** Work waiting behind this link, such as responses to review. */
+  count?: number;
+};
 
 export interface AccountTenant {
   id: string;
@@ -93,7 +83,7 @@ function Initials({ value }: { value: string }): React.JSX.Element {
     .map((part) => part[0]?.toUpperCase())
     .join("");
   return (
-    <span className="grid size-10 shrink-0 place-items-center rounded-full border border-border-strong bg-input text-xs font-semibold text-foreground">
+    <span className="grid size-8 shrink-0 place-items-center rounded-full border border-border-strong bg-input text-xs font-semibold text-foreground">
       {initials || "C9"}
     </span>
   );
@@ -290,16 +280,29 @@ function AppMark({ icon: Icon }: { icon?: AppIcon }): React.JSX.Element {
   );
 }
 
+/** Names the product. It becomes the app switcher when more than one app is installed. */
 export function AppSidebarHeader({
   product,
-  products,
+  icon,
+  products = [],
 }: {
   product: string;
-  products: readonly AppNavigationItem[];
+  icon?: AppIcon;
+  products?: readonly AppNavigationItem[];
 }): React.JSX.Element {
   const current = products.find((item) => item.current);
+  const mark = icon ?? current?.icon;
+  if (products.length < 2)
+    return (
+      <div className="flex min-h-14 items-center gap-2.5 px-3">
+        <AppMark {...(mark ? { icon: mark } : {})} />
+        <span className="min-w-0 flex-1 truncate text-sm font-semibold md:group-data-[collapsed=true]/sidebar:sr-only">
+          {product}
+        </span>
+      </div>
+    );
   return (
-    <div className="flex min-h-16 items-center px-2">
+    <div className="flex min-h-14 items-center px-2">
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button
@@ -308,7 +311,7 @@ export function AppSidebarHeader({
             preset="appSwitcher"
             aria-label={`Open All apps. Current app: ${product}`}
           >
-            <AppMark {...(current?.icon ? { icon: current.icon } : {})} />
+            <AppMark {...(mark ? { icon: mark } : {})} />
             <span className="min-w-0 flex-1 text-left text-sm font-semibold md:group-data-[collapsed=true]/sidebar:hidden">
               {product}
             </span>
@@ -381,122 +384,59 @@ export function AppSidebarLink({
       )}
     >
       <Icon aria-hidden="true" size={18} className="shrink-0" />
-      <span className="truncate md:group-data-[collapsed=true]/sidebar:sr-only">
+      <span className="min-w-0 flex-1 truncate md:group-data-[collapsed=true]/sidebar:sr-only">
         {item.label}
       </span>
+      {item.count !== undefined && (
+        <span className="tabular-nums text-muted-foreground md:group-data-[collapsed=true]/sidebar:sr-only">
+          {item.count}
+        </span>
+      )}
     </NavigationLink>
   );
 }
 
-export function AppSidebarFooter({
-  account,
-}: {
-  account: AccountMenuProps;
-}): React.JSX.Element {
-  return (
-    <div className="mt-auto border-t border-border p-2">
-      <AccountMenu {...account} />
-    </div>
-  );
-}
-
-export function AppSidebar({
-  product,
-  products,
-  navigation,
-  sidebarHeader,
-  account,
-  mobileOpen,
-  onCloseMobile,
-  collapsed,
-}: {
-  product: string;
-  products: readonly AppNavigationItem[];
-  navigation: readonly AppSidebarItem[];
-  sidebarHeader?: React.ReactNode;
-  account: AccountMenuProps;
-  mobileOpen: boolean;
-  onCloseMobile: () => void;
+const ShellContext = React.createContext<{
   collapsed: boolean;
-}): React.JSX.Element {
-  return (
-    <aside
-      aria-label={`${product} sidebar`}
-      data-mobile-open={mobileOpen}
-      data-collapsed={collapsed}
-      className={cn(
-        "group/sidebar fixed inset-y-0 left-0 z-40 flex w-[246px] -translate-x-full flex-col border-r border-border bg-sidebar transition-[width,transform] duration-150 data-[mobile-open=true]:translate-x-0 md:sticky md:top-0 md:h-dvh md:translate-x-0 md:data-[collapsed=true]:w-14",
-      )}
-    >
-      <div className="flex items-center">
-        <div className="min-w-0 flex-1">
-          <AppSidebarHeader product={product} products={products} />
-        </div>
-        <Button
-          type="button"
-          variant="ghost"
-          size="iconSm"
-          className="m-3 md:hidden"
-          onClick={onCloseMobile}
-          aria-label="Close menu"
-        >
-          <X aria-hidden="true" className="size-4" />
-        </Button>
-      </div>
-      <div className="grid gap-3 overflow-y-auto pb-3 pt-1">
-        {sidebarHeader && (
-          <div className="px-2 md:group-data-[collapsed=true]/sidebar:hidden">
-            {sidebarHeader}
-          </div>
-        )}
-        <AppSidebarGroup label={`${product} navigation`}>
-          {navigation.map((item) => (
-            <AppSidebarLink key={item.id} item={item} />
-          ))}
-        </AppSidebarGroup>
-      </div>
-      <AppSidebarFooter account={account} />
-    </aside>
-  );
-}
+  toggleCollapsed: () => void;
+  openMenu: () => void;
+} | null>(null);
 
-function ApplicationMain({
-  children,
-  mainId = "main-content",
-}: {
-  children: React.ReactNode;
-  mainId?: string;
-}): React.JSX.Element {
-  return (
-    <main id={mainId} tabIndex={-1} className="min-w-0 overflow-y-auto">
-      {children}
-    </main>
-  );
-}
-
+/**
+ * The authenticated application frame: sidebar, skip link and main region. Each page
+ * renders its own `PageHeader`, which also carries the sidebar and menu controls.
+ */
 export function ApplicationLayout({
   product,
+  icon,
   products,
   navigation,
+  secondaryNavigation = [],
   sidebarHeader,
   account,
+  sidebarFooter,
   children,
   className,
   skipLinkLabel = "Skip to content",
   mainId = "main-content",
-  breadcrumbs,
 }: {
   product: string;
-  products: readonly AppNavigationItem[];
+  /** The product's own mark. Defaults to the current entry in `products`. */
+  icon?: AppIcon;
+  /** Installed apps. The product name becomes a switcher when there are at least two. */
+  products?: readonly AppNavigationItem[];
   navigation: readonly AppSidebarItem[];
+  /** Links outside the product's main work, kept at the bottom of the sidebar. */
+  secondaryNavigation?: readonly AppSidebarItem[];
   /** Product context above the links, such as a space switcher. Hidden when collapsed. */
   sidebarHeader?: React.ReactNode;
-  account: AccountMenuProps;
+  account?: AccountMenuProps;
+  /** Replaces the account menu in apps without accounts. Hidden when collapsed. */
+  sidebarFooter?: React.ReactNode;
   children: React.ReactNode;
   className?: string;
   skipLinkLabel?: string;
   mainId?: string;
-  breadcrumbs: readonly AppBreadcrumbItem[];
 }): React.JSX.Element {
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [collapsed, setCollapsed] = React.useState(false);
@@ -510,11 +450,23 @@ export function ApplicationLayout({
       window.removeEventListener("keydown", close);
     };
   }, []);
+  const shell = React.useMemo(
+    () => ({
+      collapsed,
+      toggleCollapsed: () => {
+        setCollapsed((value) => !value);
+      },
+      openMenu: () => {
+        setMobileOpen(true);
+      },
+    }),
+    [collapsed],
+  );
   return (
     <div
       className={cn(
         "min-h-dvh bg-background text-foreground dark:bg-black md:grid",
-        "md:grid-cols-[246px_minmax(0,1fr)]",
+        "md:grid-cols-[232px_minmax(0,1fr)]",
         "data-[collapsed=true]:md:grid-cols-[56px_minmax(0,1fr)]",
         className,
       )}
@@ -526,18 +478,73 @@ export function ApplicationLayout({
       >
         {skipLinkLabel}
       </a>
-      <AppSidebar
-        product={product}
-        products={products}
-        navigation={navigation}
-        sidebarHeader={sidebarHeader}
-        account={account}
-        mobileOpen={mobileOpen}
-        collapsed={collapsed}
-        onCloseMobile={() => {
-          setMobileOpen(false);
+      <aside
+        aria-label={`${product} sidebar`}
+        data-mobile-open={mobileOpen}
+        data-collapsed={collapsed}
+        className="group/sidebar fixed inset-y-0 left-0 z-40 flex w-[264px] -translate-x-full flex-col border-r border-border bg-sidebar transition-[width,transform] duration-150 data-[mobile-open=true]:translate-x-0 md:sticky md:top-0 md:h-dvh md:w-auto md:translate-x-0"
+        onClick={(event) => {
+          // Following a link on a phone leaves the drawer.
+          if (
+            event.target instanceof Element &&
+            event.target.closest("a[href]")
+          )
+            setMobileOpen(false);
         }}
-      />
+      >
+        <div className="flex items-center">
+          <div className="min-w-0 flex-1">
+            <AppSidebarHeader
+              product={product}
+              {...(icon ? { icon } : {})}
+              {...(products ? { products } : {})}
+            />
+          </div>
+          <Button
+            type="button"
+            variant="ghost"
+            size="iconSm"
+            className="m-3 md:hidden"
+            onClick={() => {
+              setMobileOpen(false);
+            }}
+            aria-label="Close menu"
+          >
+            <X aria-hidden="true" className="size-4" />
+          </Button>
+        </div>
+        <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto pb-2 pt-1">
+          {sidebarHeader && (
+            <div className="px-2 md:group-data-[collapsed=true]/sidebar:hidden">
+              {sidebarHeader}
+            </div>
+          )}
+          <AppSidebarGroup label={`${product} navigation`}>
+            {navigation.map((item) => (
+              <AppSidebarLink key={item.id} item={item} />
+            ))}
+          </AppSidebarGroup>
+          {secondaryNavigation.length > 0 && (
+            <div className="mt-auto">
+              <AppSidebarGroup label={`${product} administration`}>
+                {secondaryNavigation.map((item) => (
+                  <AppSidebarLink key={item.id} item={item} />
+                ))}
+              </AppSidebarGroup>
+            </div>
+          )}
+        </div>
+        {account && (
+          <div className="border-t border-border p-2">
+            <AccountMenu {...account} />
+          </div>
+        )}
+        {sidebarFooter && (
+          <div className="border-t border-border px-3 py-2 md:group-data-[collapsed=true]/sidebar:hidden">
+            {sidebarFooter}
+          </div>
+        )}
+      </aside>
       {mobileOpen && (
         <Button
           type="button"
@@ -549,56 +556,104 @@ export function ApplicationLayout({
           aria-label="Close menu"
         />
       )}
-      <ApplicationMain mainId={mainId}>
-        <header className="sticky top-0 z-20 flex min-h-14 items-center gap-3 border-b border-border bg-background/95 px-4 dark:bg-black/95">
+      <main id={mainId} tabIndex={-1} className="min-w-0 focus:outline-none">
+        <ShellContext.Provider value={shell}>{children}</ShellContext.Provider>
+      </main>
+    </div>
+  );
+}
+
+/**
+ * The one bar at the top of every page: where you are, its state, and what you can do.
+ * `parents` lead to the page; on a phone they shrink to a single back link.
+ */
+export function PageHeader({
+  title,
+  parents = [],
+  status,
+  actions,
+}: {
+  title: string;
+  parents?: readonly { label: string; href: string }[];
+  status?: React.ReactNode;
+  actions?: React.ReactNode;
+}): React.JSX.Element {
+  const shell = React.useContext(ShellContext);
+  const parent = parents.at(-1);
+  return (
+    <header className="sticky top-0 z-20 flex min-h-14 flex-wrap items-center gap-x-4 gap-y-2 border-b border-border bg-background px-4 py-2 dark:bg-black">
+      <div className="flex min-w-0 flex-[1_1_10rem] items-center gap-2">
+        {shell && (
+          <>
+            <Button
+              type="button"
+              variant="ghost"
+              size="iconSm"
+              className="md:hidden"
+              onClick={shell.openMenu}
+              aria-label="Open menu"
+            >
+              <Menu aria-hidden="true" className="size-4" />
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              size="iconSm"
+              className="hidden md:inline-flex"
+              onClick={shell.toggleCollapsed}
+              aria-label={
+                shell.collapsed ? "Expand sidebar" : "Collapse sidebar"
+              }
+            >
+              <PanelLeft aria-hidden="true" className="size-4" />
+            </Button>
+          </>
+        )}
+        {parent && (
           <Button
+            asChild
             type="button"
             variant="ghost"
             size="iconSm"
             className="md:hidden"
-            onClick={() => {
-              setMobileOpen(true);
-            }}
-            aria-label="Open menu"
           >
-            <Menu aria-hidden="true" className="size-4" />
+            <NavigationLink
+              href={parent.href}
+              aria-label={`Back to ${parent.label}`}
+            >
+              <ChevronLeft aria-hidden="true" className="size-4" />
+            </NavigationLink>
           </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="iconSm"
-            className="hidden md:inline-flex"
-            onClick={() => {
-              setCollapsed((value) => !value);
-            }}
-            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-          >
-            <PanelLeft aria-hidden="true" className="size-4" />
-          </Button>
-          <div className="min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <Breadcrumb>
-              <BreadcrumbList className="w-max flex-nowrap font-normal">
-                {breadcrumbs.map((item, index) => (
-                  <React.Fragment key={item.id}>
-                    {index > 0 && <BreadcrumbSeparator />}
-                    <BreadcrumbItem>
-                      {item.href ? (
-                        <BreadcrumbLink href={item.href}>
-                          {item.label}
-                        </BreadcrumbLink>
-                      ) : (
-                        <BreadcrumbPage>{item.label}</BreadcrumbPage>
-                      )}
-                    </BreadcrumbItem>
-                  </React.Fragment>
-                ))}
-              </BreadcrumbList>
-            </Breadcrumb>
-          </div>
-        </header>
-        {children}
-      </ApplicationMain>
-    </div>
+        )}
+        {parents.length > 0 && (
+          <nav aria-label="Breadcrumb" className="hidden shrink-0 md:block">
+            <ol className="flex items-center gap-2 text-sm">
+              {parents.map((item) => (
+                <li key={item.href} className="flex items-center gap-2">
+                  <NavigationLink
+                    href={item.href}
+                    className="max-w-48 truncate text-muted-foreground no-underline transition-colors hover:text-foreground"
+                  >
+                    {item.label}
+                  </NavigationLink>
+                  <ChevronRight
+                    aria-hidden="true"
+                    className="size-3.5 text-muted-foreground"
+                  />
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        <h1 className="min-w-0 truncate text-sm font-semibold" title={title}>
+          {title}
+        </h1>
+        {status && <div className="ml-1 shrink-0">{status}</div>}
+      </div>
+      {actions && (
+        <div className="flex flex-wrap items-center gap-2">{actions}</div>
+      )}
+    </header>
   );
 }
 
@@ -691,66 +746,5 @@ export function FocusedShell({
         )}
       </div>
     </main>
-  );
-}
-
-export function PageHeading({
-  title,
-  description,
-  info,
-  actions,
-  parent,
-  className,
-}: {
-  title: React.ReactNode;
-  description?: string;
-  info?: string;
-  actions?: React.ReactNode;
-  parent?: { href: string; label: string };
-  className?: string;
-}): React.JSX.Element {
-  return (
-    <header
-      className={cn(
-        "mb-8 flex flex-wrap items-start justify-between gap-4",
-        className,
-      )}
-    >
-      <div className="flex min-w-0 items-start gap-2">
-        {parent && (
-          <Button
-            asChild
-            type="button"
-            variant="ghost"
-            size="iconSm"
-            className="mt-0.5 shrink-0"
-          >
-            <NavigationLink href={parent.href} aria-label={parent.label}>
-              <ChevronLeft aria-hidden="true" className="size-4" />
-            </NavigationLink>
-          </Button>
-        )}
-        <div className="grid min-w-0 gap-1.5">
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-medium tracking-tight">{title}</h1>
-            {info && (
-              <InfoTooltip
-                label={
-                  typeof title === "string"
-                    ? `About ${title}`
-                    : "Page information"
-                }
-              >
-                {info}
-              </InfoTooltip>
-            )}
-          </div>
-          {description && (
-            <p className="text-sm text-muted-foreground">{description}</p>
-          )}
-        </div>
-      </div>
-      {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
-    </header>
   );
 }

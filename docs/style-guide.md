@@ -20,10 +20,11 @@ This guide is canonical for Impression's authenticated application and CTX9-owne
 
 ## Layout
 
-- Product content uses a compact top bar and a readable maximum width where the task permits it.
-- Dense tables may scroll horizontally; ordinary pages must not.
+- Every page starts with one `PageHeader`: its parents, its title as the only `h1`, its status and its actions. Do not repeat the title in the content.
+- Page content sits in `PageBody`. Use `SplitView` for a list beside its open item or a document beside its details, `Section` for a titled group, and `Toolbar` for the row of views, search and filters.
+- Tables drop secondary columns on small screens through the column's `meta.hideBelow`. Pages never scroll horizontally.
 - Pages remain vertically scrollable. A dialog scrolls internally only when taller than the viewport.
-- Authentication uses the shared two-column `AuthShell` on desktop and one focused column on mobile. Authenticated products use `ApplicationLayout`, with product switching and product-local navigation in the collapsible left sidebar. Its top bar always shows the complete route breadcrumb. Ancestors are links and the current page is plain text.
+- Authentication uses the shared two-column `AuthShell` on desktop and one focused column on mobile. Authenticated products use `ApplicationLayout`, with product switching and product-local navigation in the collapsible left sidebar. On phones the header links back to the parent page.
 - Prefer section boundaries and aligned rows over card grids. A bordered panel exists only when content needs a distinct interaction or security boundary.
 
 ## Controls
@@ -69,7 +70,7 @@ This guide is canonical for Impression's authenticated application and CTX9-owne
   40px and auth fields to 36px. Select the component's variants rather than
   recreating these dimensions at call sites. Auto-height fields retain their
   content-driven sizing.
-- Labels remain visible. Placeholder text does not replace a label.
+- Labels remain visible. Placeholder text does not replace a label. `Field` ties a label, control and hint together; `FieldGroup` places short fields side by side.
 - Input's `onboarding`, `sidebar`, `titleAutosize` and `titleTeam` presets
   preserve existing field recipes. Textarea's `onboarding` and `reply`
   presets own their colors, borders and insets; `highlighting="overlay"`
@@ -116,8 +117,9 @@ This guide is canonical for Impression's authenticated application and CTX9-owne
   tertiary actions `ghost`. Impression's app does not use this effect.
 - A Button with a relative `href` navigates through the host router; external
   or new-tab hrefs stay plain anchors.
-- Category and state labels use Badge `neutral`, `success`, `warning` or
-  `danger`. The solid default badge is too loud for CTX9 tables.
+- State uses `Status`: a coloured dot and a word. Tones are `neutral`, `success`,
+  `warning` and `danger`. Plain facts such as a type or date are plain text.
+  CTX9 apps do not use pills.
 - Animations, including spinners, pulses, and glow effects, are supported. The component owns the effect; there is no animation prohibition based on browser repaint cost.
 - Card owns the existing flat and editor surfaces, stretch-column layout,
   preview heights, inset section spacing and spotlight scroll extent. Its
@@ -186,7 +188,7 @@ This guide is canonical for Impression's authenticated application and CTX9-owne
 - Navigational rows are one full-width link with pointer, hover, and focus states, ending in a right-aligned chevron. Use `DataTable` `rowHref` for columned rows and `NavigationList`/`NavigationRow` for short lists. Do not add a second title link, text arrow such as "Open →", or generic Open button inside the row.
 - DataTable is flat (top and bottom rules, no card frame). The first column is the medium-weight title; other cells use Impression's soft `mono-700/300`. Sort icons appear on hover or when sorted. The Columns menu is opt-in through `columnMenu`.
 - Empty, error and access states are centred in the content area with an optional icon. `ErrorPage` offers Retry as the primary action and Back as secondary. `InlineStatus` takes its single recovery control through `action`.
-- URL-backed views (environments, scopes, status queues) use `LinkTabs`, with optional counts. Icon-only actions use `IconButton`, whose `label` is both the accessible name and the tooltip; `CopyButton` copies a value and confirms with a check. Menu items take a leading `icon`. Destructive confirmations use `AlertDialogAction tone="danger"`. Dialog text sits in `DialogBody`, with an optional mono `DialogContext` line naming the target. Product context such as a space switcher goes in `ApplicationLayout`'s `sidebarHeader`. Toasts use `toast` exported from `@ctx9/ui` with the shared `Toaster`.
+- URL-backed views (environments, scopes, status queues) use `LinkTabs`, with optional counts and an `attention` mark for a view that needs work. Icon-only actions use `IconButton`, whose `label` is both the accessible name and the tooltip; `CopyButton` copies a value and confirms with a check. Menu items take a leading `icon`. Destructive confirmations use `AlertDialogAction tone="danger"`. Dialog text sits in `DialogBody`, with an optional mono `DialogContext` line naming the target. Product context such as a space switcher goes in `ApplicationLayout`'s `sidebarHeader`. Toasts use `toast` exported from `@ctx9/ui` with the shared `Toaster`.
 - Detail pages list properties with `PropertyList` and `Property`. Page and editor controls share one `Toolbar` row. Dates use `formatDateTime` ("27 Oct 2026, 15:53") and `formatRelativeTime`.
 - Editor icons use `compactIcon`, optionally with `tone="draftNavigation"`.
   Preview controls use `previewIcon` and `state="highlighted"` after copying.

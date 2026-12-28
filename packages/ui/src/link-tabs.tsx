@@ -11,6 +11,8 @@ export interface LinkTab {
   href: string;
   current?: boolean;
   count?: number;
+  /** Marks a view that needs work, such as an environment with missing values. */
+  attention?: string;
   icon?: AppIcon;
 }
 
@@ -28,7 +30,15 @@ export function LinkTabs({
       className="inline-flex h-9 max-w-full items-center gap-0.5 overflow-x-auto rounded-md bg-neutral-100 p-1 [scrollbar-width:none] dark:bg-mono-900 [&::-webkit-scrollbar]:hidden"
     >
       {items.map(
-        ({ id, label: itemLabel, href, current, count, icon: Icon }) => (
+        ({
+          id,
+          label: itemLabel,
+          href,
+          current,
+          count,
+          attention,
+          icon: Icon,
+        }) => (
           <NavigationLink
             key={id}
             href={href}
@@ -37,6 +47,14 @@ export function LinkTabs({
           >
             {Icon && <Icon aria-hidden="true" className="size-4 shrink-0" />}
             {itemLabel}
+            {attention && (
+              <span
+                title={attention}
+                className="size-1.5 shrink-0 rounded-full bg-warning"
+              >
+                <span className="sr-only">{attention}</span>
+              </span>
+            )}
             {count !== undefined && (
               <span className="tabular-nums text-muted-foreground">
                 {count}

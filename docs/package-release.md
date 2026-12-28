@@ -1,5 +1,20 @@
 # Package release and consumption
 
+## 12.0.0 application page layout
+
+Every page now has one header bar. `ApplicationLayout` no longer accepts
+`breadcrumbs`; each page renders `PageHeader` with its parents, title, status
+and actions, and puts its content in `PageBody`. `PageHeading`, `AppSidebar`,
+`AppSidebarFooter`, `ApplicationMain` and `AppBreadcrumbItem` are removed.
+
+New shared parts are `SplitView`, `Section`, `Field`, `FieldGroup`, `Status` and
+`RowTitle`. `LinkTabs` items accept `attention`, sidebar items accept `count`,
+`NavigationRow` gains a selected state, and table columns can be hidden on small
+screens with `meta.hideBelow`. `Status` replaces pills for state.
+
+Notenv runs on each machine without an account, so it is no longer an entry in
+the app switcher and `createCtx9Applications` has no `notenv` origin.
+
 ## 11.0.1 stable authority SQL mapping
 
 The Platform database-backed integration exposed three new stable-provider OAuth
@@ -408,8 +423,7 @@ and installed both exact package versions through ordinary pnpm authentication.
 ## Installation-owned navigation
 
 Version 9.1.0 lets `createCtx9Applications` receive only the origins enabled
-by an installation. The current application origin is required. For a standalone
-Notenv, pass `{ current: "notenv", origins: { notenv: applicationOrigin } }`.
+by an installation. The current application origin is required.
 Managed compositions supply their enabled Publisher and Testimonials origins.
 No origin is supplied by the SDK, and canonical ordering is unchanged.
 

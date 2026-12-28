@@ -1,6 +1,6 @@
 {
   "name": "@ctx9/web-workspace",
-  "version": "11.0.1",
+  "version": "12.0.0",
   "private": true,
   "license": "Apache-2.0",
   "type": "module",

@@ -78,7 +78,7 @@ columns={columns} getRowId={row => row.id} emptyMessage="Empty" />
 <AlertDialogAction>Continue</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog></>;
 if (!renderToStaticMarkup(app).includes('Save')) throw new Error('Consumer render failed');
 if (!Object.keys(auth).length) throw new Error('Auth package export failed');
-if (createCtx9Applications({ current: 'notenv', origins: { notenv: 'https://vault.example.test' } })[0]?.href !== 'https://vault.example.test') throw new Error('Installation app menu failed');
+if (createCtx9Applications({ current: 'publisher', origins: { publisher: 'https://files.example.test' } })[0]?.href !== 'https://files.example.test') throw new Error('Installation app menu failed');
 if (typeof toNodeHandler !== 'function') throw new Error('Identity HTTP adapter failed');
 if (typeof createIdentityAuthority !== 'function') throw new Error('Identity package export failed');
 if (checkStyleSource('src/page.tsx', "import { Button } from '@ctx9/ui'; const view = <Button className='bg-red-500' />;").length !== 1) throw new Error('Consumer policy failed');

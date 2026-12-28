@@ -22,7 +22,7 @@ import {
 } from "./dialog.js";
 import { NavigationProvider } from "./navigation.js";
 import { Skeleton } from "./skeleton.js";
-import { ApplicationLayout, PageHeading } from "./shell.js";
+import { ApplicationLayout, PageHeader } from "./shell.js";
 import {
   TenantAccountSettingsDialog,
   type TenantAccountSettingsTabId,
@@ -54,11 +54,10 @@ describe("shared product primitives", () => {
         )}
       >
         <ApplicationLayout
-          product="Notenv"
+          product="Publisher"
           products={createCtx9Applications({
-            current: "notenv",
+            current: "publisher",
             origins: {
-              notenv: "/notenv",
               publisher: "/publisher",
               testimonials: "/testimonials",
             },
@@ -85,11 +84,12 @@ describe("shared product primitives", () => {
               icon: Settings,
             },
           ]}
-          breadcrumbs={[
-            { id: "home", label: "Home", href: "/" },
-            { id: "notenv", label: "Notenv" },
-          ]}
         >
+          <PageHeader
+            title="Overview"
+            parents={[{ label: "Home", href: "/home" }]}
+            actions={<Button>Create</Button>}
+          />
           <div className="grid gap-2">
             <Label htmlFor="search">Search services</Label>
             <Input id="search" />
@@ -102,7 +102,7 @@ describe("shared product primitives", () => {
       </NavigationProvider>,
     );
     expect(
-      screen.getByRole("navigation", { name: "Notenv navigation" }),
+      screen.getByRole("navigation", { name: "Publisher navigation" }),
     ).toBeTruthy();
     expect(
       screen
@@ -110,8 +110,12 @@ describe("shared product primitives", () => {
         .getAttribute("href"),
     ).toBe("#main-content");
     expect(screen.getByRole("main").getAttribute("tabindex")).toBe("-1");
-    expect(screen.getByRole("navigation", { name: "breadcrumb" })).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Home" })).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Overview" }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("link", { name: "Home" }).getAttribute("href"),
+    ).toBe("/home");
     expect(screen.getByLabelText("Search services")).toBeTruthy();
     expect(
       screen.getByRole("link", { name: "Settings" }).dataset.routerLink,
@@ -122,93 +126,35 @@ describe("shared product primitives", () => {
     expect(screen.getByRole("button", { name: "Expand sidebar" })).toBeTruthy();
     const user = userEvent.setup();
     const applicationMenu = screen.getByRole("button", {
-      name: "Open All apps. Current app: Notenv",
+      name: "Open All apps. Current app: Publisher",
     });
     await user.click(applicationMenu);
     expect(
       screen.getAllByRole("menuitem").map((item) => item.textContent.trim()),
-    ).toEqual(["Notenv", "Publisher", "Testimonials"]);
+    ).toEqual(["Publisher", "Testimonials"]);
     await user.keyboard("{Escape}");
     expect(document.activeElement).toBe(applicationMenu);
 
     await user.click(screen.getByRole("button", { name: "Open menu" }));
     expect(
       screen
-        .getByRole("complementary", { name: "Notenv sidebar" })
+        .getByRole("complementary", { name: "Publisher sidebar" })
         .getAttribute("data-mobile-open"),
     ).toBe("true");
     await user.click(
       within(
-        screen.getByRole("complementary", { name: "Notenv sidebar" }),
+        screen.getByRole("complementary", { name: "Publisher sidebar" }),
       ).getByRole("button", { name: "Close menu" }),
     );
     expect(
       screen
-        .getByRole("complementary", { name: "Notenv sidebar" })
+        .getByRole("complementary", { name: "Publisher sidebar" })
         .getAttribute("data-mobile-open"),
     ).toBe("false");
     const results = await axe(container, {
       rules: { "color-contrast": { enabled: false } },
     });
     expect(results.violations).toHaveLength(0);
-  });
-
-  it("navigates the applications enabled by a standalone installation", async () => {
-    render(
-      <ApplicationLayout
-        product="Notenv"
-        products={createCtx9Applications({
-          current: "notenv",
-          origins: { notenv: "https://vault.example.test" },
-        })}
-        account={{
-          tenant: "Example",
-          userName: "Alex Morgan",
-          onOpenTenantAccountSettings: () => undefined,
-          onSignOut: () => undefined,
-        }}
-        navigation={[]}
-        breadcrumbs={[{ id: "notenv", label: "Notenv" }]}
-      >
-        <p>Project configuration</p>
-      </ApplicationLayout>,
-    );
-    const user = userEvent.setup();
-    await user.click(
-      screen.getByRole("button", {
-        name: "Open All apps. Current app: Notenv",
-      }),
-    );
-    const application = screen.getByRole("menuitem", { name: /^Notenv/ });
-    expect(application.getAttribute("href")).toBe("https://vault.example.test");
-    await user.keyboard("{Escape}");
-    expect(screen.getByRole("main").textContent).toContain(
-      "Project configuration",
-    );
-  });
-
-  it("renders an icon-only parent action beside a page title", () => {
-    render(
-      <NavigationProvider
-        link={React.forwardRef<HTMLAnchorElement, React.ComponentProps<"a">>(
-          ({ children, ...props }, ref) => (
-            <a ref={ref} {...props}>
-              {children}
-            </a>
-          ),
-        )}
-      >
-        <PageHeading
-          title="Publication title"
-          parent={{ href: "/", label: "Back to publications" }}
-        />
-      </NavigationProvider>,
-    );
-    const parent = screen.getByRole("link", { name: "Back to publications" });
-    expect(parent.textContent).toBe("");
-    expect(
-      screen.getByRole("heading", { name: "Publication title" }),
-    ).toBeTruthy();
   });
 
   it("sorts typed table rows and supports keyboard row navigation", async () => {
