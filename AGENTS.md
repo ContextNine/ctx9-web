@@ -5,6 +5,7 @@ This repository owns the Notenv and CTX9 application design system, the shared b
 `@ctx9/identity` reuses the Better Auth authority with application-owned PostgreSQL, enrollment/recovery authorization, credential-event persistence and membership resolution. `apps/auth` is the CTX9 composition of that authority. Read `docs/identity-authority.md` before changing that boundary.
 
 - Always work on master unless instructed not to.
+- Always commit and push to `master` when a task is done, without being asked. Include only that task's files, and never force-push.
 - Read `docs/style-guide.md`, `docs/component-inventory.md`, `docs/error-handling.md`, `docs/source-provenance.md`, and `docs/package-release.md` before changing public exports.
 - Shared internal UI uses Impression's semantic light and dark themes. CTX9 applications may default to dark, but they do not own a separate CTX9 theme.
 - Impression internal components and style policy are the canonical source for `@ctx9/ui`. Never import Impression at runtime or copy Impression public-marketing and product-specific components.
