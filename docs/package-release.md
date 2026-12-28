@@ -11,6 +11,10 @@ products manage tenants through a separate Platform service are gone:
 `AuthShell` requires `brandHref`. Identity tokens carry `name` and `email`, so
 products can show who is signed in without another request.
 
+[Protected publication](https://github.com/ContextNine/ctx9-web/actions/runs/52276055651)
+passes on all three Node versions. Public downloads match the retained CI archives
+and Cosign verifies their provenance. See the [receipt](evidence/public-npm-13.0.0-2026-12-28.json).
+
 ## 12.0.0 application page layout
 
 Every page now has one header bar. `ApplicationLayout` no longer accepts

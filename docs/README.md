@@ -1,6 +1,7 @@
 # CTX9 web documentation
 
 - [Login app](../apps/auth/README.md)
+- [13.0.0 login app and one account](evidence/public-npm-13.0.0-2026-12-28.json)
 - [11.0.0 dependency and identity release](evidence/public-npm-11.0.0-2026-12-08.json)
 
 - [Private security reporting and supported releases](../SECURITY.md)
