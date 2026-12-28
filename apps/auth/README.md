@@ -27,11 +27,11 @@ An account can sign in only after its recovery kit is confirmed. Using a kit sig
 
 ```bash
 pnpm install && pnpm build
-docker run --rm -d --name ctx9-auth-test -p 127.0.0.1:55432:5432 -e POSTGRES_PASSWORD=NOTENV_SENTINEL_PG postgres:18-alpine
+docker run --rm -d --name ctx9-auth-test -p 127.0.0.1:55432:5432 -e POSTGRES_DB=ctx9_auth_test -e POSTGRES_PASSWORD=NOTENV_SENTINEL_PG postgres:18-alpine
 pnpm --filter @ctx9/auth-app test:browser
 ```
 
-The test recreates its own `ctx9_auth_test` database, then runs the production build through setup, passkey sign-in, token exchange, sign-out and recovery.
+The test empties that database, then runs the production build through setup, passkey sign-in, token exchange, sign-out and recovery.
 
 ## Release
 
