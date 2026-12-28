@@ -15,6 +15,10 @@ screens with `meta.hideBelow`. `Status` replaces pills for state.
 Notenv runs on each machine without an account, so it is no longer an entry in
 the app switcher and `createCtx9Applications` has no `notenv` origin.
 
+[Protected publication](https://github.com/ContextNine/ctx9-web/actions/runs/52263483651)
+passes on all three Node versions. Public downloads match the retained CI archives
+and Cosign verifies their provenance. See the [receipt](evidence/public-npm-12.0.0-2026-12-28.json).
+
 ## 11.0.1 stable authority SQL mapping
 
 The Platform database-backed integration exposed three new stable-provider OAuth
