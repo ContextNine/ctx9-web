@@ -1,0 +1,37 @@
+{
+  "name": "@ctx9/auth-app",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "next build",
+    "clean": "rm -rf .next",
+    "dev": "next dev --hostname 127.0.0.1 --port 4500",
+    "admin": "node src/server/admin.ts",
+    "migrate": "node src/server/migrate.ts",
+    "styles:check": "node ../../packages/ui/dist/style-policy-cli.js src --project tsconfig.json",
+    "test:browser": "playwright test",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=24.21.0"
+  },
+  "dependencies": {
+    "@ctx9/identity": "workspace:*",
+    "@ctx9/ui": "workspace:*",
+    "@node-rs/argon2": "2.2.2",
+    "better-auth": "1.7.30",
+    "next": "15.5.29",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "jose": "6.3.1"
+  }
+}

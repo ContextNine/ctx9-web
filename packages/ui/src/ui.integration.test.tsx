@@ -23,10 +23,6 @@ import {
 import { NavigationProvider } from "./navigation.js";
 import { Skeleton } from "./skeleton.js";
 import { ApplicationLayout, PageHeader } from "./shell.js";
-import {
-  TenantAccountSettingsDialog,
-  type TenantAccountSettingsTabId,
-} from "./settings-dialog.js";
 
 afterEach(cleanup);
 
@@ -63,10 +59,9 @@ describe("shared product primitives", () => {
             },
           })}
           account={{
-            tenant: "Northstar",
             userName: "Alex Morgan",
             userDetail: "alex@example.test",
-            onOpenTenantAccountSettings: () => undefined,
+            accountHref: "https://auth.example.test/security",
             onSignOut: () => undefined,
           }}
           navigation={[
@@ -350,74 +345,5 @@ describe("shared product primitives", () => {
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(document.activeElement).toBe(trigger);
-  });
-
-  it("switches tenant settings tabs inside the shared dialog", async () => {
-    const user = userEvent.setup();
-    function SettingsExample() {
-      const [activeTab, setActiveTab] =
-        React.useState<TenantAccountSettingsTabId>("tenant");
-      return (
-        <TenantAccountSettingsDialog
-          open
-          onOpenChange={() => undefined}
-          activeTab={activeTab}
-          onActiveTabChange={setActiveTab}
-          snapshot={{
-            user: { name: "Alex Morgan", email: "alex@example.test" },
-            tenants: [
-              { id: "tenant-1", slug: "northstar", displayName: "Northstar" },
-            ],
-            selectedTenantId: "tenant-1",
-            access: {
-              clusterAdministrator: true,
-              memberships: [
-                {
-                  tenantId: "tenant-1",
-                  tenantSlug: "northstar",
-                  tenantName: "Northstar",
-                  role: "tenant_admin",
-                  state: "active",
-                },
-              ],
-            },
-            passkeys: [],
-            recoveryHref: "/recovery",
-            accountSecurityHref: "/account/security",
-          }}
-          administration={{
-            tenant: {
-              id: "tenant-1",
-              slug: "northstar",
-              displayName: "Northstar",
-            },
-            members: [],
-            invitations: [],
-            provisioning: { state: "ready", steps: [] },
-            resendAvailable: false,
-          }}
-          actions={{
-            selectTenant: () => Promise.resolve(),
-            createTenant: () => Promise.resolve(),
-            createInvitation: () => Promise.resolve({}),
-            updateMember: () => Promise.resolve(),
-            retryProvisioning: () => Promise.resolve(),
-          }}
-        />
-      );
-    }
-
-    const { container } = render(<SettingsExample />);
-    expect(
-      screen.getByRole("heading", { name: "Tenant", level: 2 }),
-    ).toBeTruthy();
-    await user.click(screen.getByRole("button", { name: "Access" }));
-    expect(
-      screen.getByRole("heading", { name: "Access", level: 2 }),
-    ).toBeTruthy();
-    const results = await axe(container, {
-      rules: { "color-contrast": { enabled: false } },
-    });
-    expect(results.violations).toHaveLength(0);
   });
 });

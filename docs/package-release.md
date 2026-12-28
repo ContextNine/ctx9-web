@@ -1,5 +1,16 @@
 # Package release and consumption
 
+## 13.0.0 one account, no tenants
+
+The login app now lives in this repository as `apps/auth`, so the parts that let
+products manage tenants through a separate Platform service are gone:
+`TenantAccountSettingsDialog`, `FocusedShell` and `requestTenantAccountSettings`.
+
+`AccountMenu` takes `accountHref` in place of `tenant` and
+`onOpenTenantAccountSettings`. It links to the login app's security page.
+`AuthShell` requires `brandHref`. Identity tokens carry `name` and `email`, so
+products can show who is signed in without another request.
+
 ## 12.0.0 application page layout
 
 Every page now has one header bar. `ApplicationLayout` no longer accepts
@@ -391,7 +402,7 @@ continues to identify its unchanged original source.
 
 The CTX9 workspace's loopback development harness builds `@ctx9/ui` and `@ctx9/web-auth` from this checkout, then creates ignored links beneath each consumer's `node_modules/@ctx9`. This is a development-only package channel. It does not edit a consumer manifest or lockfile, and production builds continue to consume exact immutable registry versions.
 
-The shared shell accepts the three application origins and current application as typed inputs. `createCtx9Applications` returns the fixed All apps order. The account menu accepts one optional product-settings action and one required handler that opens Tenant and account settings in the host application. Local consumers pass their `.localhost` origins; published consumers retain the production defaults. Do not add hostname checks to shared UI components.
+The shared shell accepts the three application origins and current application as typed inputs. `createCtx9Applications` returns the fixed All apps order. The account menu links to the login app and offers Sign out. Local consumers pass their `.localhost` origins; published consumers retain the production defaults. Do not add hostname checks to shared UI components.
 
 ## Testimonials release status
 

@@ -1,8 +1,8 @@
 # Repository instructions
 
-This package-only repository owns the Notenv and CTX9 application design system and shared browser identity protocol. Shared packages are Apache-2.0 and new releases target public npm; publication readiness and source visibility are recorded in `docs/public-distribution.md`.
+This repository owns the Notenv and CTX9 application design system, the shared browser identity protocol, and the login app in `apps/auth`. It is public: never commit production settings, account data or installation details. Shared packages are Apache-2.0 and new releases target public npm; publication readiness and source visibility are recorded in `docs/public-distribution.md`.
 
-`@ctx9/identity` reuses the Better Auth authority with application-owned PostgreSQL, enrollment/recovery authorization, credential-event persistence and membership resolution. Keep private Platform provisioning and installation data in its adapter. Read `docs/identity-authority.md` before changing that boundary.
+`@ctx9/identity` reuses the Better Auth authority with application-owned PostgreSQL, enrollment/recovery authorization, credential-event persistence and membership resolution. `apps/auth` is the CTX9 composition of that authority. Read `docs/identity-authority.md` before changing that boundary.
 
 - Always work on master unless instructed not to.
 - Read `docs/style-guide.md`, `docs/component-inventory.md`, `docs/error-handling.md`, `docs/source-provenance.md`, and `docs/package-release.md` before changing public exports.
@@ -13,5 +13,6 @@ This package-only repository owns the Notenv and CTX9 application design system 
 - Never add parent-domain cookies, browser bearer-token storage, callback transaction material in logs, or shared session persistence.
 - Consumers pin exact versions. Publish immutable versions only after `pnpm check` and isolated package-install proof pass.
 - Keep package LICENSE, NOTICE, adapted-code notices and bundled font licenses in the real archives. Publish through the single protected GitHub npm workflow; GitLab mirrors and checks source but does not publish new SDK versions.
+- `apps/auth` is private to this workspace and never published. Read `apps/auth/README.md` before changing it, and run `pnpm --filter @ctx9/auth-app test:browser` after any change to it or to `@ctx9/identity`.
 - Run `pnpm check` for every code or package-boundary change.
 - Repository-specific documentation lives in `docs/`. Update it with design-system, identity protocol, package, release, or verification changes and keep `docs/README.md` current.

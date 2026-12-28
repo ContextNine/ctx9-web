@@ -1,10 +1,6 @@
 import { oauthProvider } from "@better-auth/oauth-provider";
 import { passkey } from "@better-auth/passkey";
-import {
-  betterAuth,
-  type BetterAuthOptions,
-  type BetterAuthPlugin,
-} from "better-auth";
+import { betterAuth, type BetterAuthOptions } from "better-auth";
 import { APIError } from "better-auth/api";
 import { jwt } from "better-auth/plugins";
 import type { Pool } from "pg";
@@ -411,6 +407,8 @@ export function createIdentityAuthority(
             await configuration.resolveMembership(user.id, metadata),
           );
           return {
+            name: user.name,
+            email: user.email,
             tenant_id: selected.tenant_id,
             tenant_slug: selected.tenant_slug,
             deployment_id: selected.deployment_id,
@@ -425,7 +423,7 @@ export function createIdentityAuthority(
             },
           };
         },
-      }) as unknown as BetterAuthPlugin,
+      }),
     ],
     emailAndPassword: { enabled: false },
     rateLimit: {

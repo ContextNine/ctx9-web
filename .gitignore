@@ -7,3 +7,5 @@ coverage
 *.tgz
 *.tsbuildinfo
 packages/ui/.ctx9-ui-dev/
+.next
+test-results

@@ -6,6 +6,7 @@ export default defineConfig(
   {
     ignores: [
       "**/dist/**",
+      "**/.next/**",
       "**/.ctx9-ui-dev/**",
       "**/coverage/**",
       "**/*.d.ts",
@@ -19,7 +20,11 @@ export default defineConfig(
     languageOptions: {
       parserOptions: {
         projectService: {
-          allowDefaultProject: ["eslint.config.js", "postcss.config.js"],
+          allowDefaultProject: [
+            "eslint.config.js",
+            "postcss.config.js",
+            "apps/auth/postcss.config.js",
+          ],
         },
         tsconfigRootDir: import.meta.dirname,
       },

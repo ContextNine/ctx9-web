@@ -1,6 +1,6 @@
 {
   "name": "@ctx9/web-workspace",
-  "version": "12.0.0",
+  "version": "13.0.0",
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
@@ -20,10 +20,10 @@
     "packages:check": "tsx scripts/check-packages.ts",
     "provenance:check": "tsx scripts/check-provenance.ts",
     "release:build": "tsx scripts/build-package-release.ts",
-    "styles:check": "tsx scripts/check-styles.ts",
+    "styles:check": "tsx scripts/check-styles.ts && pnpm --filter @ctx9/auth-app styles:check",
     "test": "vitest run",
     "typecheck": "pnpm --recursive typecheck",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm build && pnpm test && pnpm styles:check && pnpm packages:check && pnpm provenance:check && pnpm archives:check && pnpm install:check"
+    "check": "pnpm format:check && pnpm build && pnpm lint && pnpm typecheck && pnpm test && pnpm styles:check && pnpm packages:check && pnpm provenance:check && pnpm archives:check && pnpm install:check"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",

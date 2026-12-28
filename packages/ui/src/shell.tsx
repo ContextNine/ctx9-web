@@ -6,10 +6,10 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronsUpDown,
+  KeyRound,
   LogOut,
   Menu,
   PanelLeft,
-  Settings,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -28,7 +28,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "./dropdown-menu.js";
 
@@ -49,29 +48,11 @@ export type AppSidebarItem = AppNavigationItem & {
   count?: number;
 };
 
-export interface AccountTenant {
-  id: string;
-  name: string;
-  detail?: string;
-  current?: boolean;
-  onSelect?: () => void;
-}
-
-export interface AccountMenuAction {
-  id: string;
-  label: string;
-  href?: string;
-  onSelect?: () => void;
-  icon?: React.ReactNode;
-}
-
 export interface AccountMenuProps {
-  tenant: string;
   userName: string;
   userDetail?: string;
-  tenants?: readonly AccountTenant[];
-  productSettings?: Omit<AccountMenuAction, "id" | "icon">;
-  onOpenTenantAccountSettings: () => void;
+  /** Where the person manages their passkeys. */
+  accountHref: string;
   onSignOut: () => void;
 }
 
@@ -89,90 +70,24 @@ function Initials({ value }: { value: string }): React.JSX.Element {
   );
 }
 
-function AccountAction({ action }: { action: AccountMenuAction }) {
-  const content = (
-    <>
-      <span className="grid size-4 shrink-0 place-items-center text-muted-foreground">
-        {action.icon}
-      </span>
-      <span className="min-w-0 whitespace-normal break-words">
-        {action.label}
-      </span>
-    </>
-  );
-  return (
-    <DropdownMenuItem
-      preset="accountAction"
-      asChild
-      {...(action.onSelect ? { onSelect: action.onSelect } : {})}
-    >
-      {action.href ? (
-        <NavigationLink href={action.href}>{content}</NavigationLink>
-      ) : (
-        <div>{content}</div>
-      )}
-    </DropdownMenuItem>
-  );
-}
-
 export function AccountMenu({
-  tenant,
   userName,
   userDetail,
-  tenants = [],
-  productSettings,
-  onOpenTenantAccountSettings,
+  accountHref,
   onSignOut,
 }: AccountMenuProps): React.JSX.Element {
-  const [open, setOpen] = React.useState(false);
-  const triggerRef = React.useRef<HTMLButtonElement>(null);
-  const settingsPending = React.useRef(false);
-  const menuActions: AccountMenuAction[] = [
-    ...(productSettings
-      ? [
-          {
-            id: "product-settings",
-            label: productSettings.label,
-            ...(productSettings.href ? { href: productSettings.href } : {}),
-            ...(productSettings.onSelect
-              ? { onSelect: productSettings.onSelect }
-              : {}),
-            icon: <Settings aria-hidden="true" className="size-4" />,
-          },
-        ]
-      : []),
-    {
-      id: "tenant-account-settings",
-      label: "Tenant and account settings",
-      onSelect: () => {
-        settingsPending.current = true;
-        setOpen(false);
-      },
-      icon: <Settings aria-hidden="true" className="size-4" />,
-    },
-  ];
-  const availableTenants =
-    tenants.length > 0
-      ? tenants
-      : [{ id: "current", name: tenant, current: true }];
-
   return (
-    <DropdownMenu open={open} onOpenChange={setOpen}>
+    <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button
-          ref={triggerRef}
-          type="button"
-          variant="ghost"
-          preset="accountTrigger"
-        >
-          <Initials value={userName || tenant} />
+        <Button type="button" variant="ghost" preset="accountTrigger">
+          <Initials value={userName} />
           <span className="grid min-w-0 flex-1 gap-0.5 md:group-data-[collapsed=true]/sidebar:hidden">
             <span className="truncate text-sm font-semibold text-foreground">
-              {tenant}
+              {userName}
             </span>
-            {userName && (
+            {userDetail && (
               <span className="truncate text-xs font-normal text-muted-foreground">
-                {userName}
+                {userDetail}
               </span>
             )}
           </span>
@@ -187,60 +102,21 @@ export function AccountMenu({
         align="start"
         sideOffset={8}
         preset="account"
-        onCloseAutoFocus={(event) => {
-          if (!settingsPending.current) return;
-          settingsPending.current = false;
-          event.preventDefault();
-          triggerRef.current?.focus();
-          // Open after the menu releases its modal focus and pointer guards.
-          window.requestAnimationFrame(onOpenTenantAccountSettings);
-        }}
       >
-        {(userName || userDetail) && (
-          <div className="grid gap-0.5 px-3 py-2">
-            {userName && (
-              <strong className="truncate text-sm font-semibold">
-                {userName}
-              </strong>
-            )}
-            {userDetail && (
-              <span className="truncate text-xs text-muted-foreground">
-                {userDetail}
-              </span>
-            )}
-          </div>
-        )}
-        {availableTenants.map((item) => (
-          <DropdownMenuItem
-            key={item.id}
-            preset="tenant"
-            {...(item.onSelect ? { onSelect: item.onSelect } : {})}
-          >
-            <Initials value={item.name} />
-            <span className="grid min-w-0 flex-1 gap-0.5">
-              <strong className="truncate text-sm font-semibold">
-                {item.name}
-              </strong>
-              {item.detail && (
-                <span className="truncate text-xs text-muted-foreground">
-                  {item.detail}
-                </span>
-              )}
-            </span>
-            {item.current && (
-              <Check aria-label="Current tenant" className="mr-1 size-4" />
-            )}
-          </DropdownMenuItem>
-        ))}
-        <DropdownMenuSeparator className="mx-3" />
-        {menuActions.map((action) => (
-          <AccountAction key={action.id} action={action} />
-        ))}
-        <DropdownMenuSeparator className="mx-3" />
+        <DropdownMenuItem preset="accountAction" asChild>
+          <NavigationLink href={accountHref}>
+            <KeyRound
+              aria-hidden="true"
+              className="size-4 shrink-0 text-muted-foreground"
+            />
+            <span>Your account</span>
+          </NavigationLink>
+        </DropdownMenuItem>
         <DropdownMenuItem preset="accountAction" onSelect={onSignOut}>
-          <span className="grid size-4 shrink-0 place-items-center text-muted-foreground">
-            <LogOut aria-hidden="true" className="size-4" />
-          </span>
+          <LogOut
+            aria-hidden="true"
+            className="size-4 shrink-0 text-muted-foreground"
+          />
           <span>Sign out</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
@@ -662,15 +538,15 @@ export function AuthShell({
   description,
   children,
   footer,
-  brandHref = "https://platform.ctx9.com",
+  brandHref,
   brandTitle = "Complex infrastructure, made quiet.",
-  brandDescription = "One account for your services, publications, and encrypted configuration.",
+  brandDescription = "One account for Publisher and Testimonials.",
 }: {
   title: string;
   description?: string;
   children: React.ReactNode;
   footer?: React.ReactNode;
-  brandHref?: string;
+  brandHref: string;
   brandTitle?: string;
   brandDescription?: string;
 }): React.JSX.Element {
@@ -708,43 +584,6 @@ export function AuthShell({
           </p>
         </div>
       </aside>
-    </main>
-  );
-}
-
-export function FocusedShell({
-  title,
-  description,
-  children,
-  footer,
-  className,
-}: {
-  title: string;
-  description?: string;
-  children: React.ReactNode;
-  footer?: React.ReactNode;
-  className?: string;
-}): React.JSX.Element {
-  return (
-    <main className="min-h-dvh bg-background px-4 py-12 text-foreground dark:bg-black sm:px-6">
-      <div className={cn("mx-auto grid w-full max-w-md gap-6", className)}>
-        <NavigationLink
-          href="https://platform.ctx9.com"
-          className="font-medium text-foreground no-underline"
-        >
-          CTX9
-        </NavigationLink>
-        <header className="grid gap-2">
-          <h1 className="text-2xl font-medium tracking-tight">{title}</h1>
-          {description && (
-            <p className="text-sm text-muted-foreground">{description}</p>
-          )}
-        </header>
-        {children}
-        {footer && (
-          <footer className="text-sm text-muted-foreground">{footer}</footer>
-        )}
-      </div>
     </main>
   );
 }

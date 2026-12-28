@@ -54,6 +54,5 @@ export * from "./shell.js";
 export * from "./sonner.js";
 export * from "./source-badge.js";
 export { Textarea, type TextareaProps } from "./textarea.js";
-export * from "./settings-dialog.js";
 export * from "./toggle.js";
 export * from "./toggle-group.js";

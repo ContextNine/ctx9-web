@@ -203,11 +203,10 @@ AssistantQuestionField and AssistantChoiceOption own generic question/history
 and choice presentation. Products supply editor content and callbacks. Upload
 state, analytics sample data and assistant runtime integrations stay local.
 
-- `ApplicationLayout`, `PageHeader`, `PageBody`, `SplitView`, `Section`, `Field`, `FieldGroup`, `Status`, `RowTitle`, `AppSidebarHeader`, `AppSidebarGroup`, `AppSidebarLink`, `AccountMenu`, `TenantAccountSettingsDialog`, `AuthShell` and `FocusedShell` are published shared compositions. `ApplicationLayout` owns the sidebar; `PageHeader` owns the title, breadcrumb, page actions, and the menu and collapse buttons. `createCtx9Applications` owns the fixed Publisher, Testimonials ordering. `AppSidebarHeader` is a plain brand for one product and an app switcher for several.
+- `ApplicationLayout`, `PageHeader`, `PageBody`, `SplitView`, `Section`, `Field`, `FieldGroup`, `Status`, `RowTitle`, `AppSidebarHeader`, `AppSidebarGroup`, `AppSidebarLink`, `AccountMenu`, `AuthShell` and `FocusedShell` are published shared compositions. `ApplicationLayout` owns the sidebar; `PageHeader` owns the title, breadcrumb, page actions, and the menu and collapse buttons. `createCtx9Applications` owns the fixed Publisher, Testimonials ordering. `AppSidebarHeader` is a plain brand for one product and an app switcher for several.
 - `@ctx9/ui/icon.svg` is the canonical self-contained CTX9 browser icon copied into each Next application's `app/icon.svg`.
 - `NavigationProvider` and `NavigationLink` form the framework-neutral link adapter. Next consumers supply `next/link` once at the provider boundary.
 - `AppShell`, `OperationalList`, `OperationalRow`, and `LoadingButton` were removed in the v4 breaking release. Products use `ApplicationLayout`, `DataTable`, and `Button` directly. The v8 `FunkyLoaderButton` comes from Impression's current component, not the retired pre-v4 implementation.
-- The shared tenant and account dialog owns layout, motion, focus, and typed tab identifiers. Host applications provide authorized tab content through their same-origin BFF. Authentication, enrollment, recovery, member and invitation forms, artifact viewers, and protected-action boundaries remain owner-specific compositions built from shared controls.
 - Unavailable, denied, not-found, renderer-error, loading, and empty states use the shared state primitives.
 
 Impression public-marketing components, product-specific recipes, and editor/social components are excluded. Light and dark internal variants are included.
