@@ -1,5 +1,5 @@
 function origin(name: string, fallback: string): string {
-  const parsed = new URL(process.env[name] || fallback);
+  const parsed = new URL(process.env[name] ?? fallback);
   const local =
     parsed.protocol === "http:" && parsed.hostname.endsWith(".localhost");
   if ((parsed.protocol !== "https:" && !local) || parsed.pathname !== "/")
