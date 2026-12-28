@@ -22,7 +22,8 @@ export function middleware(request: NextRequest) {
   requestHeaders.set("content-security-policy", policy);
   const response = NextResponse.next({ request: { headers: requestHeaders } });
   response.headers.set("content-security-policy", policy);
-  response.headers.set("cache-control", "no-store");
+  // no-transform stops Cloudflare rewriting email addresses, which breaks the page.
+  response.headers.set("cache-control", "no-store, no-transform");
   response.headers.set("referrer-policy", "no-referrer");
   response.headers.set("x-content-type-options", "nosniff");
   response.headers.set("x-robots-tag", "noindex, nofollow");
